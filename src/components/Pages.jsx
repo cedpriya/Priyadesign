@@ -2,7 +2,7 @@ import { useRef, useState } from 'react'
 import Link from './Link.jsx'
 import DocLayout, { real } from './DocLayout.jsx'
 import Slot from './Slot.jsx'
-import { profile, projects, caseStudies, experience, services, fit, testimonials } from '../data/content.js'
+import { profile, projects, caseStudies, experience, certifications, services, fit, testimonials } from '../data/content.js'
 import Wordmark from './Wordmark.jsx'
 import GetInTouch from './GetInTouch.jsx'
 
@@ -146,6 +146,7 @@ export function About({ navigate }) {
   const sections = [
     ['about', 'About'],
     ['experience', 'Experience'],
+    ['certifications', 'Certifications'],
     ['what-i-do', 'What I do'],
     ...(good.length || poor.length ? [['fit', "Where I'm a strong fit"]] : []),
     ['contact', 'Get in touch'],
@@ -180,6 +181,25 @@ export function About({ navigate }) {
                 <ul className="wk-tags">{j.domains.map((d) => <li key={d}>{d}</li>)}</ul>
                 <ul>{j.points.map((p) => <li key={p}>{p}</li>)}</ul>
               </div>
+            ))}
+          </div>
+        </section>
+
+        <section id="certifications" className="ab-card">
+          <h2 className="ab-title">Certifications</h2>
+          <p className="ab-text">Courses I’ve taken to learn design, from UX foundations to research and human-centred design.</p>
+          <div className="ab-certs">
+            {certifications.map((c) => (
+              <a className="ab-cert" key={c.title} href={c.img.src} target="_blank" rel="noopener noreferrer" aria-label={`${c.title} certificate (opens in a new tab)`}>
+                <span className={`ab-cert-img${c.badge ? ' is-badge' : ''}`}>
+                  <img src={c.img.src} width={c.img.w} height={c.img.h} alt="" loading="lazy" decoding="async" />
+                </span>
+                <span className="ab-cert-body">
+                  <strong>{c.title}</strong>
+                  <span>{[c.issuer, c.date].filter(Boolean).join(' · ')}</span>
+                  {c.note && <em>{c.note}</em>}
+                </span>
+              </a>
             ))}
           </div>
         </section>

@@ -61,6 +61,15 @@ export const experience = [
   },
 ]
 
+// Design courses and certificates for the About page, newest first (images from the Notion portfolio)
+export const certifications = [
+  { title: 'Introduction to Human-Centered Design', issuer: 'Acumen Academy and IDEO.org', date: 'Jul 2021', img: { src: '/about/certs/ideo-hcd.jpg', w: 933, h: 724 } },
+  { title: 'User Research – Methods and Best Practices', issuer: 'Interaction Design Foundation', date: 'Apr 2021', img: { src: '/about/certs/ixdf-user-research.jpg', w: 500, h: 366 } },
+  { title: 'Human-Computer Interaction', issuer: 'Interaction Design Foundation', date: 'Apr 2021', img: { src: '/about/certs/ixdf-hci.jpg', w: 500, h: 366 } },
+  { title: 'User Experience: The Beginner’s Guide', issuer: 'Interaction Design Foundation', date: 'May 2020', note: 'Top 10% in class', img: { src: '/about/certs/ixdf-ux-beginner.jpg', w: 500, h: 366 } },
+  { title: 'Enterprise Design Thinking Practitioner', issuer: 'IBM', img: { src: '/about/certs/ibm-edt.png', w: 352, h: 352 }, badge: true },
+]
+
 export const services = [
   { title: 'AI experience design', body: 'AI-assisted workflows, recommendation and predictive-insight UX, and copilot patterns, with human-in-the-loop approval, explainability and trust built in.' },
   { title: 'Enterprise UX', body: 'End-to-end UX for B2B SaaS: interaction design, information architecture, workflow automation, data visualisation and role-based operational dashboards.' },
