@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import Link from './Link.jsx'
 import { profile, caseStudies } from '../data/content.js'
-import Logo from './Logo.jsx'
 
 // Placeholder copy still in [brackets] stays off the page until it is filled in.
 export const real = (s) => !!s && !s.trim().startsWith('[')
@@ -49,7 +48,7 @@ export default function DocLayout({ page, sections, navigate, scroll = true, chi
 
       <Link className="back ab-back" to="/" navigate={navigate}><span className="arrow" aria-hidden="true">←</span> Home</Link>
 
-      <span className="ab-brand"><Logo />{profile.name}</span>
+      <span className="ab-brand wordmark">{profile.name.split(' ')[0]}</span>
       <nav className="ab-nav" aria-label="Pages">
         {item('/', 'Home', 'home')}
         {item('/case-studies', 'Case Studies', 'cases')}
