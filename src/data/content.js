@@ -3,10 +3,10 @@
 export const profile = {
   name: 'Priya Singh',
   tagline:
-    'Senior UX Designer making inclusive, research-driven products, and prototyping ideas in code.',
+    'Senior UX Designer for enterprise AI and agentic experiences, making complex data clear.',
   bio: [
-    'Senior UX Designer with 6+ years of experience creating inclusive, research-driven products. I turn complex problems into intuitive experiences, and as an AI enthusiast I love prototyping ideas in code.',
-    'I create end-to-end UI/UX experiences for web, iPad and mobile. I focus on user research, and turn what I learn into design proposals that meet business goals.',
+    'Senior UX Designer with 6+ years designing enterprise solutions across logistics, e-commerce, healthcare and automotive, now specialising in AI-assisted and agentic experiences.',
+    'At Optym, I design rail maintenance and fleet operations software for global clients including BHP, turning complex data into train graphs, scheduling tools and recommendation-driven workflows. I build design systems and working AI prototypes, and align PMs, engineers and data scientists around clear design rationale.',
   ],
   email: 'mailto:priyasingh.ced@gmail.com',
   linkedin: 'https://www.linkedin.com/in/priya-singh-857670190',
@@ -15,10 +15,10 @@ export const profile = {
 }
 
 export const services = [
-  { title: 'UX/UI Design', body: 'Digital products and websites with elegant, intuitive design.' },
-  { title: 'UX Research', body: 'Actionable insights that improve user satisfaction and drive business growth.' },
-  { title: 'UX Writing', body: 'Clear, user-centred content that makes the experience easier to use.' },
-  { title: 'Content Creation', body: 'Visually striking, creative and engaging posters.' },
+  { title: 'AI experience design', body: 'AI-assisted workflows, recommendation and predictive-insight UX, and copilot patterns, with human-in-the-loop approval, explainability and trust built in.' },
+  { title: 'Enterprise UX', body: 'End-to-end UX for B2B SaaS: interaction design, information architecture, workflow automation, data visualisation and role-based operational dashboards.' },
+  { title: 'Design systems', body: 'Semantic tokens, light and dark themes, component states and accessibility standards (WCAG 2.2), delivered with front-end engineers.' },
+  { title: 'Research and testing', body: 'User research, usability testing and heuristic evaluation, with interactive prototypes that validate designs before development.' },
 ]
 
 export const fit = {
