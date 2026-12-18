@@ -226,7 +226,10 @@ export function CaseStudy({ study, navigate, nextStudy }) {
   return (
     <div className="cs-inner">
       <div className="cs-bar">
-        <Link className="back-inline" to="/case-studies" navigate={navigate}><Arrow>←</Arrow> Case studies</Link>
+        <div className="cs-bar-start">
+          <Wordmark navigate={navigate} />
+          <Link className="back-inline" to="/case-studies" navigate={navigate}><Arrow>←</Arrow> Case studies</Link>
+        </div>
         <nav className="anchors" aria-label="Sections">
           {anchors.map((a, i) => <button key={a} className={`pill c${i % 3}`} onClick={() => go(a)}>{a[0].toUpperCase() + a.slice(1)}</button>)}
         </nav>
