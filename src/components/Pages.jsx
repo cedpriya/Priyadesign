@@ -135,7 +135,6 @@ export function About({ navigate }) {
 }
 
 /* ---------- CASE STUDY (slides up over everything) ---------- */
-const ANCHORS = ['overview', 'research', 'process', 'solution', 'results']
 const Sec = ({ id, n, title, sub, children }) => (
   <section id={id} className="cs-sec">
     <div className="cs-head"><span>{n}</span><h2>{title}</h2></div>
@@ -144,16 +143,31 @@ const Sec = ({ id, n, title, sub, children }) => (
   </section>
 )
 
+// A real image when the study has one, otherwise the coloured placeholder.
+const Shot = ({ img, label, ratio = '4 / 3', tone = 'tan' }) =>
+  img ? (
+    <figure className="shot">
+      <img src={img.src} alt={img.alt} width={img.w} height={img.h} loading="lazy" decoding="async" />
+      {img.caption && <figcaption>{img.caption}</figcaption>}
+    </figure>
+  ) : (
+    <Slot label={label} ratio={ratio} tone={tone} />
+  )
+
 export function CaseStudy({ study, navigate, nextStudy }) {
   if (!study) return null
   const go = (id) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  const hasResults = !!(study.results?.length || study.quote || study.reflections?.length)
+  const anchors = ['overview', 'research', 'process', 'solution', ...(hasResults ? ['results'] : [])]
+  const meta = [['ROLE', study.role], ['TIMELINE', study.timeline], ['TEAM', study.team], ['TOOLS', study.tools]].filter(([, v]) => v)
+  const processImages = study.processImages || []
   return (
     <div className="cs-inner">
       <div className="cs-bar">
         <Link className="back-inline" to="/case-studies" navigate={navigate}><Arrow>←</Arrow> Case studies</Link>
         <Logo size={64} />
         <nav className="anchors" aria-label="Sections">
-          {ANCHORS.map((a, i) => <button key={a} className={`pill c${i % 3}`} onClick={() => go(a)}>{a[0].toUpperCase() + a.slice(1)}</button>)}
+          {anchors.map((a, i) => <button key={a} className={`pill c${i % 3}`} onClick={() => go(a)}>{a[0].toUpperCase() + a.slice(1)}</button>)}
         </nav>
       </div>
 
@@ -161,13 +175,15 @@ export function CaseStudy({ study, navigate, nextStudy }) {
         <span className="hello">case study {study.n}</span>
         <h1>{study.title}</h1>
         <p className="cs-summary">{study.summary}</p>
-        <dl className="meta">
-          <div><dt>ROLE</dt><dd>{study.role}</dd></div>
-          <div><dt>TIMELINE</dt><dd>{study.timeline}</dd></div>
-          <div><dt>TEAM</dt><dd>{study.team}</dd></div>
-          <div><dt>TOOLS</dt><dd>{study.tools}</dd></div>
+        <dl className="meta" style={{ '--cols': meta.length }}>
+          {meta.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
         </dl>
-        <Slot label="Hero image: drop your best mockup here" tone="purple" />
+        {study.links?.length > 0 && (
+          <div className="ctas cs-links">
+            {study.links.map((l, i) => <a key={l.href} className={`pill c${i % 3}`} href={l.href} target="_blank" rel="noopener noreferrer">{l.label} <Arrow>↗</Arrow></a>)}
+          </div>
+        )}
+        <Shot img={study.hero} label="Hero image: drop your best mockup here" ratio="16 / 9" tone="purple" />
       </header>
 
       <Sec id="overview" n="01" title="Overview" sub="The short version before the deep dive.">
@@ -175,57 +191,76 @@ export function CaseStudy({ study, navigate, nextStudy }) {
           <div><h3 className="eyebrow">THE PROBLEM</h3><p className="body">{study.problem}</p></div>
           <div><h3 className="eyebrow">THE GOAL</h3><p className="body">{study.goal}</p></div>
         </div>
-        <div className="cards3">
-          {study.metrics.map((m, i) => (
-            <div className={`tile t${i}`} key={m.label}><strong>{m.value}</strong><span>{m.label}</span></div>
-          ))}
-        </div>
+        {study.responsibilities?.length > 0 && (
+          <div className="my-role"><h3 className="eyebrow">MY ROLE</h3><ul className="body">{study.responsibilities.map((r) => <li key={r}>{r}</li>)}</ul></div>
+        )}
+        {study.metrics?.length > 0 && (
+          <div className="cards3">
+            {study.metrics.map((m, i) => (
+              <div className={`tile t${i}`} key={m.label}><strong>{m.value}</strong><span>{m.label}</span></div>
+            ))}
+          </div>
+        )}
       </Sec>
 
-      <Sec id="research" n="02" title="Research" sub="What I learned before I drew anything.">
+      <Sec id="research" n="02" title="Research" sub={study.researchSub || 'What I learned before I drew anything.'}>
         <div className="cards3">
           {study.research.map((r, i) => (
-            <div className="card pad" key={r.title}><span className={`dot d${i}`} /><h3>{r.title}</h3><p>{r.body}</p></div>
+            <div className="card pad" key={r.title}><span className={`dot d${i % 3}`} /><h3>{r.title}</h3><p>{r.body}</p></div>
           ))}
         </div>
-        <div className="two center">
-          <div className="sticky">{study.insight}</div>
-          <Slot label="Research artifact: affinity map or journey map" ratio="4 / 3" tone="tan" />
-        </div>
+        {study.insight && (study.researchImage || !study.hero ? (
+          <div className="two center">
+            <div className="sticky">{study.insight}</div>
+            <Shot img={study.researchImage} label="Research artifact: affinity map or journey map" tone="tan" />
+          </div>
+        ) : (
+          <div className="sticky solo">{study.insight}</div>
+        ))}
       </Sec>
 
-      <Sec id="process" n="03" title="Process" sub="How the work moved from messy to clear.">
-        <div className="cards4">
+      <Sec id="process" n="03" title="Process" sub={study.processSub || 'How the work moved from messy to clear.'}>
+        <div className="cards4" style={{ '--cols': study.process.length }}>
           {study.process.map((p, i) => (
-            <div className={`step s${i}`} key={p.title}><small>STEP {i + 1}</small><h3>{p.title}</h3><p>{p.body}</p></div>
+            <div className={`step s${i % 4}`} key={p.title}><small>STEP {i + 1}</small><h3>{p.title}</h3><p>{p.body}</p></div>
           ))}
         </div>
-        <div className="two">
-          <Slot label="Process image: sketches or wireframes" ratio="4 / 3" tone="yellow" />
-          <Slot label="Process image: early prototypes" ratio="4 / 3" tone="purple" />
-        </div>
+        {processImages.length > 0 ? (
+          processImages.map((img) => <Shot key={img.src} img={img} />)
+        ) : (
+          <div className="two">
+            <Slot label="Process image: sketches or wireframes" ratio="4 / 3" tone="yellow" />
+            <Slot label="Process image: early prototypes" ratio="4 / 3" tone="purple" />
+          </div>
+        )}
       </Sec>
 
       <Sec id="solution" n="04" title="Solution" sub="What shipped, and the thinking behind it.">
         {study.solutions.map((s, i) => (
           <div className={`two center feature ${i % 2 ? 'rev' : ''}`} key={s.title}>
             <div><h3 className="feat-title">{s.title}</h3><p className="body">{s.body}</p></div>
-            <Slot label={`Screen: ${s.title}`} ratio="4 / 3" tone={i % 2 ? 'purple' : 'tan'} />
+            <Shot img={s.img} label={`Screen: ${s.title}`} tone={i % 2 ? 'purple' : 'tan'} />
           </div>
         ))}
       </Sec>
 
-      <Sec id="results" n="05" title="Results" sub="What changed once it was live.">
-        <div className="cards3">
-          {study.results.map((r) => (
-            <div className="result" key={r.label}><strong>{r.value}</strong><span>{r.label}</span></div>
-          ))}
-        </div>
-        <div className="two wide">
-          <blockquote className="card quote"><p>{study.quote.text}</p><cite>{study.quote.by}</cite></blockquote>
-          <div className="learned"><h3>WHAT I LEARNED</h3><ul>{study.reflections.map((r) => <li key={r}>{r}</li>)}</ul></div>
-        </div>
-      </Sec>
+      {hasResults && (
+        <Sec id="results" n="05" title="Results" sub="What changed once it was live.">
+          {study.results?.length > 0 && (
+            <div className="cards3">
+              {study.results.map((r) => (
+                <div className="result" key={r.label}><strong>{r.value}</strong><span>{r.label}</span></div>
+              ))}
+            </div>
+          )}
+          {(study.quote || study.reflections?.length > 0) && (
+            <div className="two wide">
+              {study.quote && <blockquote className="card quote"><p>{study.quote.text}</p><cite>{study.quote.by}</cite></blockquote>}
+              {study.reflections?.length > 0 && <div className="learned"><h3>WHAT I LEARNED</h3><ul>{study.reflections.map((r) => <li key={r}>{r}</li>)}</ul></div>}
+            </div>
+          )}
+        </Sec>
+      )}
 
       <Link className="next" to={`/case-studies/${nextStudy.slug}`} navigate={navigate}>
         <span><small>NEXT CASE STUDY</small><strong>{nextStudy.title}</strong></span>

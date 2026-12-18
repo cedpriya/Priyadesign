@@ -1,4 +1,4 @@
-// All copy is dummy data. Replace the [bracketed] text with your own.
+// Replace any remaining [bracketed] text with your own.
 
 export const profile = {
   name: 'Priya Singh',
@@ -76,7 +76,75 @@ const base = {
 }
 
 export const caseStudies = [
-  { ...base, slug: 'case-study-one', n: '01', title: '[Case study one]', tag: '[Role · Year]', color: '#B66DFF' },
+  {
+    slug: 'wear-it-right',
+    n: '01',
+    title: 'Wear it Right',
+    tag: 'iPad + Mobile app',
+    color: '#B66DFF',
+    role: 'UX Designer',
+    tools: 'Figma',
+    summary:
+      'An iPad and mobile app that guides fit testers through respirator fit tests, so workers entering contaminated zones can trust that their mask is sealed and protecting them.',
+    links: [
+      { label: 'Respirator Try On prototype', href: 'https://www.figma.com/proto/HD0uSrUiAAiPme4Y4eZq2T/Try_On?type=design&node-id=1-6&t=6ts2LYF1mojCe94r-1&scaling=scale-down&page-id=0%3A1&mode=design' },
+    ],
+    hero: { src: '/case-studies/wear-it-right/cover.jpg', w: 1920, h: 1080, alt: 'Collage of Wear it Right mobile screens: fit test exercises with timers, wearer lists, sensitivity tests and a results dashboard.' },
+    problem:
+      "Workers in hazardous environments rely on respirators to keep out contaminants that can kill or cause serious illness. Even a small gap between the face and the facepiece lets them in, and inhalation is one of the most common ways hazardous substances enter the body. That's why fit testing is mandatory under OSHA's respiratory protection standard, and why the instructions testers follow on site have to be easy to get right.",
+    goal:
+      "Stakeholders wanted to ship the app quickly and have it predict high-quality respirator fit. It needed to test both the client's own respirators and other brands, and to offer full guidance for testers who need it, plus a minimal guidance mode for experts.",
+    responsibilities: [
+      'Created the user experience for the iPad and mobile interfaces.',
+      'Simplified complex test instructions into user-friendly interfaces.',
+      'Analysed requirements.',
+      'Set the design direction for the team.',
+      'Created low- and high-fidelity mockups.',
+      'Implemented feedback after user testing.',
+    ],
+    metrics: [],
+    researchSub: 'Who takes part in a fit test, what each of them needs, and how often they use the app.',
+    research: [
+      { title: 'Fit testers', body: 'Trained experts who run fit test programmes on site. They use the app most, on iOS and Android tablets (mainly iOS).' },
+      { title: 'Wearers', body: 'Wear the respirator and perform the test exercises. They never use the app themselves; they follow the fit tester.' },
+      { title: 'Support', body: 'Help fit testers with technical or registration problems on site, and manage the whole test process. Medium use, on tablets.' },
+      { title: 'Employers', body: 'Schedule fit test programmes for companies that partner with the organisation on safety compliance. Low use, on tablets.' },
+      { title: 'Compliance team', body: 'IT and legal make sure testers follow ISO and OSHA standards in every country. They work outside the app, through email, calls and documents.' },
+    ],
+    insight: 'Wearers never touch the app. The fit tester runs every session, so design for the tester.',
+    processSub: 'A five-phase design thinking process, from interviews to usability testing.',
+    process: [
+      { title: 'Empathize', body: 'User interviews and user surveys.' },
+      { title: 'Define', body: 'Affinity mapping and user personas.' },
+      { title: 'Ideate', body: 'Brainstorming and user flows.' },
+      { title: 'Prototype', body: 'Wireframes, then visual design.' },
+      { title: 'Test', body: 'Usability testing, including quantitative usability testing.' },
+    ],
+    processImages: [
+      { src: '/case-studies/wear-it-right/user-flow.jpg', w: 2800, h: 903, alt: 'User flow: a new user creates an organisation, then facilities and wearers, then starts a fit test session that leads to reports, a dashboard and test history.', caption: 'User flow: create an organisation once, add facilities and wearers, then run fit test sessions.' },
+      { src: '/case-studies/wear-it-right/wireframes.jpg', w: 2400, h: 1040, alt: 'iPad wireframes for initiating a fit test, adding a new organisation in three steps, and test history.', caption: 'Wireframes: initiate a fit test, add an organisation, test history.' },
+    ],
+    solutions: [
+      {
+        title: 'Set up once, in three steps',
+        body: 'A new fit tester creates a profile, then adds the organisation, facility and wearers in one stepped flow, with wearers added one by one or imported in bulk. After that, every visit starts straight from a fit test session.',
+        img: { src: '/case-studies/wear-it-right/ipad-onboarding.jpg', w: 1920, h: 1247, alt: 'iPad screens: add a fit tester profile, add an organisation in three steps, a guided breathing exercise, and a fit test result marked Pass.' },
+      },
+      {
+        title: 'Full or minimal guidance',
+        body: "Full guidance walks the tester through each exercise with instructions, images and a timer. Minimal guidance lets experts test several wearers at once and record pass or fail for each. Testers choose the standard, the qualitative or quantitative method, and whether it's the client's respirator or another brand.",
+        img: { src: '/case-studies/wear-it-right/minimal-guidance.jpg', w: 1743, h: 1884, alt: 'iPad screens for minimal guidance mode: choosing wearers, confirming sensitivity scores, and running one exercise for five wearers at once.' },
+      },
+      {
+        title: 'Results and records',
+        body: 'The tester enters results based on how the wearer responds, and the app produces a fit test result that can be emailed or printed as a PDF. Test history and a dashboard keep every past record in one place.',
+        img: { src: '/case-studies/wear-it-right/results-history.jpg', w: 1920, h: 946, alt: 'iPad screens: test history table with pass, fail and cancelled results, and a fit test result certificate.' },
+      },
+    ],
+    results: [],
+    quote: null,
+    reflections: [],
+  },
   { ...base, slug: 'case-study-two', n: '02', title: '[Case study two]', tag: '[Role · Year]', color: '#FFD83A' },
   { ...base, slug: 'case-study-three', n: '03', title: '[Case study three]', tag: '[Role · Year]', color: '#EBBC72' },
 ]
