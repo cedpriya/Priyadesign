@@ -4,6 +4,7 @@ import DocLayout, { real } from './DocLayout.jsx'
 import Slot from './Slot.jsx'
 import { ChoiceDemo, GridDemo, EditDemo } from './Demos.jsx'
 import { profile, works, caseStudies, services, fit, testimonials } from '../data/content.js'
+import Wordmark from './Wordmark.jsx'
 
 const Arrow = ({ children }) => <span className="arrow" aria-hidden="true">{children}</span>
 
@@ -12,7 +13,7 @@ export function Home({ navigate }) {
   return (
     <div className="page home">
       <header className="brand">
-        <span className="wordmark">{profile.name.split(' ')[0]}</span>
+        <Wordmark />
       </header>
 
       <div className="hero">

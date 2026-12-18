@@ -96,8 +96,10 @@ p{margin:0}
 .home::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:4rem 4rem;background-position:center center;-webkit-mask-image:radial-gradient(ellipse 60% 62% at 50% 46%,transparent 22%,#000 100%);mask-image:radial-gradient(ellipse 60% 62% at 50% 46%,transparent 22%,#000 100%)}
 .nowrap{white-space:nowrap}
 .home .brand{position:absolute;left:3.5rem;top:2.5rem;display:flex;align-items:center;gap:0.625rem;z-index:7}
-/* "Priya" wordmark used as the logo in the page corner */
-.wordmark{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400;font-size:1.75rem;line-height:1;letter-spacing:-.01em;color:var(--ink)}
+/* "Priya Design" wordmark used as the logo in the page corner */
+.wordmark{display:inline-flex;align-items:baseline;gap:.28em;font-family:var(--font-head);font-size:1.25rem;line-height:1;letter-spacing:-.035em;color:var(--ink);white-space:nowrap}
+.wordmark b{font-weight:800}
+.wordmark span{font-weight:400;color:var(--muted)}
 .hero{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:0 12rem}
 .hero-text{display:flex;flex-direction:column;align-items:center;text-align:center;max-width:38rem;margin-top:1rem}
 /* the lanyard sits at 44% of the image width, so nudge it right to hang from the exact centre */
