@@ -97,7 +97,7 @@ p{margin:0}
 .nowrap{white-space:nowrap}
 .home .brand{position:absolute;left:3.5rem;top:2.5rem;display:flex;align-items:center;gap:0.625rem;z-index:7}
 /* "Priya Design" wordmark used as the logo in the page corner */
-.wordmark{display:inline-flex;align-items:baseline;gap:.28em;font-family:var(--font-head);font-size:1.25rem;line-height:1;letter-spacing:-.035em;color:var(--ink);white-space:nowrap}
+.wordmark{text-decoration:none;display:inline-flex;align-items:baseline;gap:.28em;font-family:var(--font-head);font-size:1.25rem;line-height:1;letter-spacing:-.035em;color:var(--ink);white-space:nowrap}
 .wordmark b{font-weight:800}
 .wordmark span{font-weight:400;color:var(--muted)}
 .hero{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:0 12rem}

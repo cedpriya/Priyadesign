@@ -49,7 +49,7 @@ export default function DocLayout({ page, sections, navigate, scroll = true, chi
 
       <Link className="back ab-back" to="/" navigate={navigate}><span className="arrow" aria-hidden="true">←</span> Home</Link>
 
-      <Wordmark className="ab-brand" />
+      <Wordmark className="ab-brand" navigate={navigate} />
       <nav className="ab-nav" aria-label="Pages">
         {item('/', 'Home', 'home')}
         {item('/case-studies', 'Case Studies', 'cases')}

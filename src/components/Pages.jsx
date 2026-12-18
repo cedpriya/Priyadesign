@@ -13,7 +13,7 @@ export function Home({ navigate }) {
   return (
     <div className="page home">
       <header className="brand">
-        <Wordmark />
+        <Wordmark navigate={navigate} />
       </header>
 
       <div className="hero">
