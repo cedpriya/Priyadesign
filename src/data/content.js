@@ -11,7 +11,7 @@ export const profile = {
   email: 'mailto:priyasingh.ced@gmail.com',
   linkedin: 'https://www.linkedin.com/in/priya-singh-857670190',
   behance: 'https://www.behance.net/singh_Priya',
-  resume: '#',
+  resume: '/Priya_Singh_Resume.pdf',
 }
 
 export const services = [
