@@ -326,4 +326,61 @@ export const caseStudies = [
       'Colour-blind safe conflict indicators came out of testing with real users, not a checklist.',
     ],
   },
+  {
+    slug: 'workflow-builder',
+    n: '04',
+    title: 'Workflow Builder',
+    tag: 'Web app · Operations automation',
+    color: '#E4D6C6',
+    role: 'Senior UX Designer',
+    tools: 'Figma',
+    summary:
+      'Designing a workflow builder for rail operations: admins set the rules for when a possession or change request needs attention, and the product raises a notification and an approval for the right people, without anyone watching every record.',
+    links: [],
+    hero: { src: '/case-studies/workflow/approval.jpg', w: 954, h: 535, alt: 'Workflow screen listing requests by entity and workflow type, each with a status and a step tracker, and a side panel to approve or reject a change request.', caption: 'Workflows in action: every request shows its type, status and how many steps it has passed.' },
+    problem:
+      'Possessions and change requests are created all day, and some of them need a second look, such as a change request on a possession or a bundle that doesn’t meet certain criteria. Spotting those depended on someone noticing, and the rules for what needed review lived in people’s heads, not in the product.',
+    goal:
+      'Let admins build trigger-based workflows themselves: pick the entity and operation that start a workflow, narrow it with filters and criteria, add steps and approval levels, and have every triggered workflow land as a notification and an approval for the right group.',
+    responsibilities: [],
+    metrics: [],
+    researchSub: 'What shaped the design, from the operations rules the builder had to capture.',
+    research: [
+      { title: 'Triggers have to be precise', body: 'A workflow should fire only for an exact case, such as a change request whose operation is a possession or a bundle, so filters and criteria had to be part of the core flow, not an advanced setting.' },
+      { title: 'One trigger, many hands', body: 'A single trigger can need several steps, and each step can need more than one level of approval from a different group, in order.' },
+      { title: 'Alerts need a home', body: 'Whatever a workflow raises has to appear where planners already work: the notification panel, with the approval one click away.' },
+    ],
+    insight: 'A workflow reads like a sentence: when this happens, and it matches these criteria, run these steps, in this order.',
+    processSub: 'From the rules operations teams follow to a builder they can use without help.',
+    process: [
+      { title: 'Map the rules', body: 'Listed the entities, operations and criteria that should start a workflow, with the people who act on them.' },
+      { title: 'Model the workflow', body: 'Broke every workflow into the same parts: a trigger, filters and criteria, steps, and levels within each step.' },
+      { title: 'Design the builder', body: 'Turned that model into a step-by-step builder, so admins add one piece at a time and always see the whole flow.' },
+      { title: 'Close the loop', body: 'Connected triggered workflows to the notification panel and a workflow approval screen.' },
+    ],
+    solutions: [
+      {
+        title: 'Start from a trigger',
+        body: 'Admins build workflows in the Admin Console under Workflow Creation. They pick a workflow type, such as Change Request, and add the first step. Add Workflow Step asks for the step type, a short description and the entities to watch. For a trigger, they choose Possession and Bundle and tick the operations that should start the workflow, like Add Possession or Add Bundle.',
+        img: { src: '/case-studies/workflow/addstep.jpg', w: 600, h: 400, alt: 'Add Workflow Step panel with step type Trigger, a description, Possession and Bundle selected as entities, and Add Possession and Add Bundle ticked.', caption: 'One panel per step: type, description, and which entities and operations it applies to.' },
+      },
+      {
+        title: 'Branch on conditions, level by level',
+        body: 'Each step appears on the canvas as a card, and the workflow grows as a tree. A Filters & Condition step checks the record, for example status Locked and a duration over 30 minutes, then splits into Condition met and Condition not met. Branches lead to an endorsement, an impact assessment, an approval or a notification, and the approve and reject paths add the next level, so a change request can pass through several groups in order.',
+        img: { src: '/case-studies/workflow/tree.jpg', w: 795, h: 726, alt: 'Workflow canvas for a change request: a trigger, a filters and condition step, condition met and not met branches, then endorsement, impact assessment, approval and notification steps on approve and reject paths.', caption: 'A complete change request workflow, from trigger to final notification.' },
+      },
+      {
+        title: 'A notification, then an approval',
+        body: 'When a record matches a workflow, the right people get a notification in the panel, sorted into Information, Warning, Actions and Approval, with View Details and Make Changes on the card itself. Approvers then work from the Workflow screen shown at the top: each request shows its type, status and a step tracker, and the side panel shows the requested change and its impact, with Approve and Reject.',
+        img: { src: '/case-studies/workflow/notification.jpg', w: 955, h: 535, alt: 'Schematic and possession table with the notification panel open, listing overlap warnings and a request to move a possession, with View Details and Make Changes buttons.', caption: 'Triggered workflows land in the notification panel, next to the schematic planners already use.' },
+      },
+    ],
+    results: [],
+    quote: null,
+    reflections: [
+      'Describing workflows in the team’s own words (trigger, criteria, step, level) made a rule engine feel approachable.',
+      'Building one step at a time, with the whole flow always visible, kept complex workflows easy to check.',
+      'A rule is only useful if its result shows up where people already work, so the notification panel was part of the design from day one.',
+    ],
+  },
 ]
