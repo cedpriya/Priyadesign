@@ -6,16 +6,19 @@ export const profile = {
     'Senior UX Designer making inclusive, research-driven products, and prototyping ideas in code.',
   bio: [
     'Senior UX Designer with 6+ years of experience creating inclusive, research-driven products. I turn complex problems into intuitive experiences, and as an AI enthusiast I love prototyping ideas in code.',
+    'I create end-to-end UI/UX experiences for web, iPad and mobile. I focus on user research, and turn what I learn into design proposals that meet business goals.',
   ],
-  email: 'mailto:hello@example.com',
-  linkedin: 'https://www.linkedin.com/',
+  email: 'mailto:priyasingh.ced@gmail.com',
+  linkedin: 'https://www.linkedin.com/in/priya-singh-857670190',
+  behance: 'https://www.behance.net/singh_Priya',
   resume: '#',
 }
 
-export const howIWork = [
-  { title: 'Start with people', body: '[One or two sentences on how you begin: research, listening, framing the problem.]' },
-  { title: 'Build fluency', body: '[One or two sentences on how you prototype in code and work with engineers.]' },
-  { title: 'Ship, then learn', body: '[One or two sentences on how you measure and iterate after launch.]' },
+export const services = [
+  { title: 'UX/UI Design', body: 'Digital products and websites with elegant, intuitive design.' },
+  { title: 'UX Research', body: 'Actionable insights that improve user satisfaction and drive business growth.' },
+  { title: 'UX Writing', body: 'Clear, user-centred content that makes the experience easier to use.' },
+  { title: 'Content Creation', body: 'Visually striking, creative and engaging posters.' },
 ]
 
 export const fit = {

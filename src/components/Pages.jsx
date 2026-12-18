@@ -2,7 +2,7 @@ import Logo from './Logo.jsx'
 import Link from './Link.jsx'
 import Slot from './Slot.jsx'
 import { ChoiceDemo, GridDemo, EditDemo } from './Demos.jsx'
-import { profile, works, caseStudies, howIWork, fit, testimonials } from '../data/content.js'
+import { profile, works, caseStudies, services, fit, testimonials } from '../data/content.js'
 
 const Arrow = ({ children }) => <span className="arrow" aria-hidden="true">{children}</span>
 
@@ -102,14 +102,15 @@ export function About({ navigate }) {
               <a className="icon-btn y" href={profile.linkedin} aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="3" width="18" height="18" rx="3" /><path d="M8 10v7M8 7v.01M12 17v-4a2.5 2.5 0 0 1 5 0v4M12 10v7" /></svg></a>
               <a className="icon-btn t" href={profile.resume} aria-label="Resume"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" /><path d="M14 3v5h5M9 13h6M9 17h6" /></svg></a>
               <a className="icon-btn p" href={profile.email} aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3 7l9 6 9-6" /></svg></a>
+              <a className="icon-btn y" href={profile.behance} aria-label="Behance"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 7h4.5a2.5 2.5 0 0 1 0 5H3zM3 12h5a2.5 2.5 0 0 1 0 5H3zM14 14h7a3.5 3.5 0 1 0-1 2.5M15 8h5" /></svg></a>
             </div>
           </div>
           <blockquote className="card quote"><p>{testimonials[0].text}</p><cite>{testimonials[0].by}</cite></blockquote>
         </div>
 
-        <h2 className="sub">How I work</h2>
-        <div className="cards3">
-          {howIWork.map((h) => (
+        <h2 className="sub">What I do</h2>
+        <div className="cards3 cards2">
+          {services.map((h) => (
             <div className="card pad" key={h.title}><h3>{h.title}</h3><p>{h.body}</p></div>
           ))}
         </div>
@@ -126,6 +127,7 @@ export function About({ navigate }) {
           <a className="pill y" href={profile.email}>Say hello</a>
           <a className="pill t" href={profile.resume}>View resume</a>
           <a className="pill p" href={profile.linkedin}>LinkedIn</a>
+          <a className="pill y" href={profile.behance}>Behance</a>
         </div>
       </div>
     </div>
