@@ -81,7 +81,7 @@ export const caseStudies = [
     n: '01',
     title: 'Wear it Right',
     tag: 'iPad + Mobile app',
-    color: '#C9BCEB',
+    color: '#CFDCB8',
     role: 'UX Designer',
     tools: 'Figma',
     summary:
