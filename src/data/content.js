@@ -191,6 +191,58 @@ export const caseStudies = [
     quote: null,
     reflections: [],
   },
-  { ...base, slug: 'case-study-two', n: '02', title: '[Case study two]', tag: '[Role · Year]', color: '#E8DCC6' },
+  {
+    slug: 'trackmax',
+    n: '02',
+    title: 'Trackmax',
+    tag: 'Gantt view · Web app',
+    color: '#C6E4DE',
+    role: 'Senior UX Designer',
+    tools: 'Figma, Miro, UserTesting.com',
+    summary:
+      'How I designed the Gantt view in Trackmax, a rail maintenance planning platform, so planners can see possessions, work and conflicts on one timeline instead of comparing dates across spreadsheets.',
+    links: [],
+    hero: { src: '/case-studies/trackmax/gantt-light.jpg', w: 1916, h: 995, alt: 'Trackmax Gantt view: corridor possessions in the top rows, location work bars underneath on an hourly timeline, and the possessions table below.' },
+    problem:
+      'Rail maintenance happens in possessions: approved windows when a section of track is closed. Planners coordinate them across dozens of locations, machines and crews, under hard safety rules. Before the Gantt they worked from list views, exported spreadsheets and memory, so conflicts and double-booked machines often surfaced only at pre-work briefings.',
+    goal:
+      'Give planners one conflict-aware canvas to place, review and adjust possession work across time without leaving the screen, and surface problems before they go looking for them.',
+    responsibilities: [],
+    metrics: [],
+    researchSub: 'Interviews, job shadowing and card sorting with rail network planners.',
+    research: [
+      { title: 'Already thinking in bars', body: 'When the system failed them, planners sketched possession timelines on paper. Their mental model was already Gantt-shaped.' },
+      { title: 'A spreadsheet on the side', body: 'Most planners we observed kept a personal spreadsheet just to have a visual version of the schedule.' },
+      { title: 'Three things at once', body: 'Card sorting showed planners need time window, track location and machine together, on the same screen.' },
+    ],
+    insight: 'The possession is the container; the work lives inside it. The Gantt had to show exactly that.',
+    processSub: 'Why a Gantt, and how it took shape over four rounds with planners.',
+    process: [
+      { title: 'Empathise', body: 'Contextual interviews, job shadowing, a legacy system audit and card sorting.' },
+      { title: 'Define', body: 'One brief: a conflict-aware canvas that stays readable with 50 to 150+ items.' },
+      { title: 'Ideate', body: 'Compared calendar, Kanban, map and table views. Only a Gantt shows time, overlap and resources together.' },
+      { title: 'Prototype and test', body: 'Four rounds with planners: readability, conflicts, machine allocation, then zoom and filters.' },
+    ],
+    solutions: [
+      {
+        title: 'Possessions above, work below',
+        body: 'Corridor possessions (CD3, CD4, CD5, YD1) sit in the top rows, and location-level work sits underneath on the same time axis. Because the work lines up under its possession, a job outside its window stands out without opening a record.',
+        img: { src: '/case-studies/trackmax/canvas.jpg', w: 1250, h: 380, alt: 'Gantt canvas: a CD4 outage bar across the top rows, with RG3, MFBW and RTP Project bars on location rows below.' },
+      },
+      {
+        title: 'Colour and filters for dense schedules',
+        body: 'Each type of work has its own colour, so planners scan the canvas instead of reading every bar. The toolbar filters match how planners slice a schedule: possession limit, asset category and shut category. Hide Empty Rows drops idle locations, and zoom moves between a single day and the whole period. Light and dark themes are both supported.',
+        img: { src: '/case-studies/trackmax/gantt-dark.jpg', w: 1916, h: 995, alt: 'Trackmax Gantt view in the dark theme, with the filter toolbar, Hide Empty Rows and the 1D zoom control.' },
+      },
+      {
+        title: 'Timeline and records together',
+        body: 'The possessions table sits under the canvas on the same screen. Planners spot something on the timeline, then check the exact record (work group, times, reference ID) without switching screens. Possessions can be selected straight from the Gantt, grouped into bundles, and opened in a detailed Gantt of their own.',
+        img: { src: '/case-studies/trackmax/table.jpg', w: 1100, h: 470, alt: 'Possessions table with start date, work centre, work group, description, duration, start and end time, and reference ID.' },
+      },
+    ],
+    results: [],
+    quote: null,
+    reflections: [],
+  },
   { ...base, slug: 'case-study-three', n: '03', title: '[Case study three]', tag: '[Role · Year]', color: '#D3DDCB' },
 ]

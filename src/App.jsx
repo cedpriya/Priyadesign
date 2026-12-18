@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useRoute, parsePath } from './lib/useRoute.js'
+import { real } from './components/DocLayout.jsx'
 import { Home, Works, CaseList, About, CaseStudy } from './components/Pages.jsx'
 import ThemeToggle from './components/ThemeToggle.jsx'
 import TokensLog from './components/TokensLog.jsx'
@@ -35,7 +36,9 @@ export default function App() {
   const lastStudy = useRef(caseStudies[0])
   if (study) lastStudy.current = study
   const shown = lastStudy.current
-  const nextStudy = caseStudies[(caseStudies.indexOf(shown) + 1) % caseStudies.length]
+  // "Next case study" cycles through the finished studies only, skipping [placeholder] entries
+  const ready = caseStudies.filter((c) => real(c.title))
+  const nextStudy = ready[(ready.indexOf(shown) + 1) % ready.length] || ready[0]
 
   const [theme, setTheme] = useState(() => {
     // only light and dark exist now; anything else saved earlier (such as the old 'vibe' theme) falls back

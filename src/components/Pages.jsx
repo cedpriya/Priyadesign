@@ -293,14 +293,7 @@ export function CaseStudy({ study, navigate, nextStudy }) {
             <div className={`step s${i % 4}`} key={p.title}><small>STEP {i + 1}</small><h3>{p.title}</h3><p>{p.body}</p></div>
           ))}
         </div>
-        {processImages.length > 0 ? (
-          processImages.map((img) => <Shot key={img.src} img={img} />)
-        ) : (
-          <div className="two">
-            <Slot label="Process image: sketches or wireframes" ratio="4 / 3" tone="yellow" />
-            <Slot label="Process image: early prototypes" ratio="4 / 3" tone="purple" />
-          </div>
-        )}
+        {processImages.map((img) => <Shot key={img.src} img={img} />)}
       </Sec>
 
       <Sec id="solution" n="04" title="Solution" sub="What shipped, and the thinking behind it.">
