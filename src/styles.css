@@ -8,7 +8,7 @@
   --surface:rgba(255,255,255,.72);
   --accent:#5C6B2A;
   /* soft tints, used for tiles, chips and demo backgrounds */
-  --yellow:#EBE0CD;--tan:#DEE4D7;--purple:#E5EAD7;--note:#F4F3F0;
+  --yellow:#EBE0CD;--tan:#DEE4D7;--purple:#DFD8EF;--note:#F4F3F0;
   /* warm butter-yellow glow top-left, soft sage green bottom-right, a faint lime wash top-right */
   --tex:radial-gradient(60% 55% at 12% 8%,rgba(248,226,150,.55),transparent 70%),radial-gradient(55% 50% at 92% 95%,rgba(190,220,176,.6),transparent 70%),radial-gradient(40% 40% at 88% 8%,rgba(222,234,170,.35),transparent 70%);
   --grid:rgba(32,31,28,.07);
@@ -22,7 +22,7 @@
   --bg:#151411;--card:#201F1C;--ink:#F4F3F0;--muted:#B2AFA8;--line:#32302C;--sel:#32302C;
   --surface:rgba(32,31,28,.72);
   --accent:#C2CF8A;
-  --yellow:#3A3223;--tan:#2B3326;--purple:#2A3125;--note:#201F1C;
+  --yellow:#3A3223;--tan:#2B3326;--purple:#2E2A3E;--note:#201F1C;
   --tex:radial-gradient(60% 55% at 12% 8%,rgba(120,100,170,.22),transparent 70%),radial-gradient(55% 50% at 92% 95%,rgba(160,110,90,.16),transparent 70%);
   --grid:rgba(255,255,255,.06);
   --shadow:0 0 0 1px var(--line),0 1.25rem 2.5rem rgba(0,0,0,.35);
