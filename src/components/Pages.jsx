@@ -13,7 +13,6 @@ export function Home({ navigate }) {
     <div className="page home">
       <header className="brand">
         <span className="brand-name">{profile.name}</span>
-        <span className="brand-role">Portfolio · 2026</span>
       </header>
 
       <div className="hero">
