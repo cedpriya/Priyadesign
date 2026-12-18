@@ -28,15 +28,6 @@
   --ink-2:#D6D4CE;--card-bd:rgba(255,255,255,.06);--inset-bg:rgba(255,255,255,.04);--inset-bd:rgba(255,255,255,.1);
   --card-sh:0 8px 28px -8px rgba(0,0,0,.4),0 2px 8px -3px rgba(0,0,0,.3);--ctl-sh:0 1px 4px -1px rgba(0,0,0,.3);
 }
-:root[data-theme="vibe"]{
-  --bg:#F3EEF8;--card:#FCFAFE;--ink:#22183A;--muted:#6C6380;--line:#E4DCEE;--sel:#E8E0F4;
-  --surface:rgba(255,255,255,.65);
-  --accent:#6A3FC0;
-  --ink-2:#4A3F60;--inset-bg:rgba(34,24,58,.04);--inset-bd:rgba(34,24,58,.12);
-  --yellow:#F6E3C8;--tan:#D6EAE4;--purple:#E3D6F7;--note:#FCFAFE;
-  --tex:radial-gradient(55% 50% at 10% 5%,rgba(186,160,245,.7),transparent 70%),radial-gradient(50% 45% at 95% 90%,rgba(255,190,160,.7),transparent 70%),radial-gradient(40% 40% at 85% 10%,rgba(160,215,245,.55),transparent 70%);
-  --grid:rgba(84,52,150,.09);
-}
 
 *{box-sizing:border-box}
 html,body,#root{margin:0;height:100%}

@@ -37,7 +37,12 @@ export default function App() {
   const shown = lastStudy.current
   const nextStudy = caseStudies[(caseStudies.indexOf(shown) + 1) % caseStudies.length]
 
-  const [theme, setTheme] = useState(() => localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'))
+  const [theme, setTheme] = useState(() => {
+    // only light and dark exist now; anything else saved earlier (such as the old 'vibe' theme) falls back
+    const saved = localStorage.getItem('theme')
+    if (saved === 'light' || saved === 'dark') return saved
+    return matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+  })
   const [tokensOpen, setTokensOpen] = useState(false)
   const caseRef = useRef(null)
 
