@@ -106,11 +106,11 @@ p{margin:0}
 /* the lanyard sits at 44% of the image width, so nudge it right to hang from the exact centre */
 .badge{display:block;aspect-ratio:800/975;position:relative;order:-1;flex:none;height:26rem;width:auto;translate:6% 0;transform-origin:44% 0;filter:drop-shadow(0 1.25rem 1.75rem rgba(32,31,28,.14));animation:sway 7s ease-in-out infinite;pointer-events:none;user-select:none}
 .badge img{display:block;width:100%;height:100%}
-/* "6+ years" stamp, pressed onto the top-left corner of the ID card */
-.stamp{position:absolute;left:4%;top:25%;width:27%;height:auto;rotate:-12deg;filter:drop-shadow(0 0.25rem 0.5rem rgba(91,60,160,.18))}
+/* "6+ years" stamp, pressed onto the bottom-right corner of the ID card */
+.stamp{position:absolute;left:53.5%;top:79%;width:34%;height:auto;rotate:-12deg;filter:drop-shadow(0 0.25rem 0.5rem rgba(91,60,160,.18))}
 .stamp-bg{fill:#F4EAFF;stroke:#B57BFF;stroke-width:3}
 .stamp-inner{fill:#E3CCFF;stroke:#B57BFF;stroke-width:1.5;stroke-dasharray:3 2.5}
-.stamp-ring{font-family:var(--font-body);font-size:9.4px;font-weight:600;letter-spacing:.9px;fill:#9A55F5}
+.stamp-ring{font-family:var(--font-body);font-size:8px;font-weight:700;letter-spacing:0;fill:#9A55F5}
 .stamp-num{font-family:var(--font-head);font-size:27px;font-weight:600;letter-spacing:-.5px;fill:#7E3BE0}
 .stamp-unit{font-family:var(--font-body);font-size:8.5px;font-weight:700;letter-spacing:1.6px;fill:#9A55F5}
 .display{margin-top:1.75rem;font-family:var(--font-head);font-weight:400;font-size:3.375rem;line-height:1.04;letter-spacing:-.022em}
