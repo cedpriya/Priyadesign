@@ -18,19 +18,27 @@ export function Home({ navigate }) {
 
       <div className="hero">
         <div className="hero-text">
-          <p className="hero-kicker">6+ years · Enterprise SaaS · AI</p>
           <h1 className="display">Hi, I'm {profile.name.split(' ')[0]}.</h1>
           <p className="tagline">{profile.tagline}</p>
           <p className="pick">Pick a direction.</p>
         </div>
-        <img
-          className="badge"
-          src="/media/priya-badge.png"
-          width="800"
-          height="975"
-          alt="Priya's ID badge on a lanyard: a black-and-white photo of her with a yellow flower in her hair, a 'Vibe coding now' music player and an 'Inclusive by design, empathy tested' stamp."
-          fetchpriority="high"
-        />
+        <div className="badge">
+          <img
+            src="/media/priya-badge.png"
+            width="800"
+            height="975"
+            alt="Priya's ID badge on a lanyard: a black-and-white photo of her with a yellow flower in her hair, a 'Vibe coding now' music player and an 'Inclusive by design, empathy tested' stamp."
+            fetchpriority="high"
+          />
+          <svg className="stamp" viewBox="0 0 120 120" role="img" aria-label="6+ years of experience in UX design, enterprise SaaS and AI">
+            <defs><path id="stamp-ring" d="M60 60 m-43 0 a43 43 0 1 1 86 0 a43 43 0 1 1 -86 0" /></defs>
+            <circle cx="60" cy="60" r="57" className="stamp-bg" />
+            <circle cx="60" cy="60" r="33" className="stamp-inner" />
+            <text className="stamp-ring"><textPath href="#stamp-ring">UX DESIGN ✦ ENTERPRISE SAAS ✦ AI ✦</textPath></text>
+            <text x="60" y="64" className="stamp-num" textAnchor="middle">6+</text>
+            <text x="60" y="80" className="stamp-unit" textAnchor="middle">YEARS</text>
+          </svg>
+        </div>
       </div>
 
       <Link className="edge edge-l" to="/works" navigate={navigate}><Arrow>←</Arrow> Works</Link>
