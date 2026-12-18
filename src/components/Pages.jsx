@@ -19,7 +19,12 @@ export function Home({ navigate }) {
       <div className="hero">
         <div className="hero-text">
           <h1 className="display">Hi, I'm {profile.name.split(' ')[0]}.</h1>
-          <p className="tagline">{profile.tagline}</p>
+          <p className="tagline">
+            {/* keep hyphenated words like "e-commerce" from breaking across lines */}
+            {profile.tagline.split(/(\S+-\S+)/).map((part, i) =>
+              i % 2 ? <span key={i} className="nowrap">{part}</span> : part,
+            )}
+          </p>
           <p className="pick">Pick a direction.</p>
         </div>
         <div className="badge">

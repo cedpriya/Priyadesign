@@ -3,7 +3,7 @@
 export const profile = {
   name: 'Priya Singh',
   tagline:
-    'Senior UX Designer for enterprise AI, healthcare and logistics systems, making complex data clear.',
+    'Senior UX Designer with experience in enterprise AI, healthcare, logistics and e-commerce, making complex data clear.',
   bio: [
     'Senior UX Designer with 6+ years designing enterprise solutions across logistics, e-commerce, healthcare and automotive, now specialising in AI-assisted and agentic experiences.',
     'At Optym, I design rail maintenance and fleet operations software for global clients including BHP, turning complex data into train graphs, scheduling tools and recommendation-driven workflows. I build design systems and working AI prototypes, and align PMs, engineers and data scientists around clear design rationale.',

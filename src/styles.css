@@ -103,6 +103,7 @@ p{margin:0}
 .page{position:absolute;inset:0;font-family:var(--font-body)}
 /* faint background grid on the home page, faded out in the centre behind the badge and headline */
 .home::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:4rem 4rem;background-position:center center;-webkit-mask-image:radial-gradient(ellipse 60% 62% at 50% 46%,transparent 22%,#000 100%);mask-image:radial-gradient(ellipse 60% 62% at 50% 46%,transparent 22%,#000 100%)}
+.nowrap{white-space:nowrap}
 .home .brand{position:absolute;left:3.5rem;top:2.5rem;display:flex;flex-direction:column;gap:0.125rem;z-index:7}
 .brand-name{font-family:var(--font-body);font-size:0.875rem;font-weight:600;letter-spacing:normal}
 .brand-role{font-size:0.875rem;color:var(--muted)}
