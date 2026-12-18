@@ -95,7 +95,10 @@ p{margin:0}
 /* faint background grid on the home page, faded out in the centre behind the badge and headline */
 .home::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:4rem 4rem;background-position:center center;-webkit-mask-image:radial-gradient(ellipse 60% 62% at 50% 46%,transparent 22%,#000 100%);mask-image:radial-gradient(ellipse 60% 62% at 50% 46%,transparent 22%,#000 100%)}
 .nowrap{white-space:nowrap}
-.home .brand{position:absolute;left:3.5rem;top:2.5rem;display:flex;flex-direction:column;gap:0.125rem;z-index:7}
+.home .brand{position:absolute;left:3.5rem;top:2.5rem;display:flex;align-items:center;gap:0.625rem;z-index:7}
+/* the P. mark: ink-coloured stroke, accent-coloured full stop */
+.logo{display:block;width:1.75rem;height:1.75rem;flex:none;color:var(--ink)}
+.logo-dot{fill:var(--accent)}
 .brand-name{font-family:var(--font-body);font-size:0.875rem;font-weight:600;letter-spacing:normal}
 .hero{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:0 12rem}
 .hero-text{display:flex;flex-direction:column;align-items:center;text-align:center;max-width:38rem;margin-top:1rem}
@@ -182,7 +185,7 @@ h3{font-size:1.5rem;font-weight:500;letter-spacing:-.01em;line-height:1.2}
 .ab-buttons{display:flex;flex-wrap:wrap;gap:1.25rem}
 .ab-btn{padding:0.5rem 1.75rem;border-radius:0.5rem;font-size:0.875rem;line-height:1.5;color:var(--ink);background:var(--surface);border:1px solid var(--card-bd);box-shadow:var(--ctl-sh);transition:transform .2s,box-shadow .2s}
 .ab-btn:hover{transform:translateY(-1px);box-shadow:var(--card-sh)}
-.ab-brand{position:absolute;left:1.75rem;top:3.25rem;font-family:var(--font-body);font-size:0.875rem;font-weight:600;color:var(--ink)}
+.ab-brand{position:absolute;left:1.75rem;top:3.25rem;display:flex;align-items:center;gap:0.625rem;font-family:var(--font-body);font-size:0.875rem;font-weight:600;color:var(--ink)}
 .ab-nav{position:absolute;left:1rem;top:16.5rem;width:12.375rem;display:flex;flex-direction:column;gap:0.5rem}
 .ab-nav-link{display:block;padding:0.5rem 0.75rem;border-radius:0.5rem;font-size:1rem;line-height:1.6;color:var(--ink-2);border:1px solid transparent;transition:color .2s,background .2s}
 .ab-nav-link:hover{color:var(--ink)}

@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react'
 import Link from './Link.jsx'
 import DocLayout, { real } from './DocLayout.jsx'
+import Logo from './Logo.jsx'
 import Slot from './Slot.jsx'
 import { ChoiceDemo, GridDemo, EditDemo } from './Demos.jsx'
 import { profile, works, caseStudies, services, fit, testimonials } from '../data/content.js'
@@ -12,6 +13,7 @@ export function Home({ navigate }) {
   return (
     <div className="page home">
       <header className="brand">
+        <Logo />
         <span className="brand-name">{profile.name}</span>
       </header>
 
