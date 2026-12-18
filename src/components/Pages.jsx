@@ -17,10 +17,20 @@ export function Home({ navigate }) {
       </header>
 
       <div className="hero">
-        <p className="hero-kicker">6+ years · Enterprise SaaS · AI</p>
-        <h1 className="display">Hi, I'm {profile.name.split(' ')[0]}.</h1>
-        <p className="tagline">{profile.tagline}</p>
-        <p className="pick">Pick a direction.</p>
+        <div className="hero-text">
+          <p className="hero-kicker">6+ years · Enterprise SaaS · AI</p>
+          <h1 className="display">Hi, I'm {profile.name.split(' ')[0]}.</h1>
+          <p className="tagline">{profile.tagline}</p>
+          <p className="pick">Pick a direction.</p>
+        </div>
+        <img
+          className="badge"
+          src="/media/priya-badge.png"
+          width="800"
+          height="975"
+          alt="Priya's ID badge on a lanyard: a black-and-white photo of her with a yellow flower in her hair, a 'Vibe coding now' music player and an 'Inclusive by design, empathy tested' stamp."
+          fetchpriority="high"
+        />
       </div>
 
       <Link className="edge edge-l" to="/works" navigate={navigate}><Arrow>←</Arrow> Works</Link>
