@@ -75,6 +75,58 @@ const base = {
   reflections: ['[Reflection one]', '[Reflection two]', '[What I would do next]'],
 }
 
+// Project cards on the Works page; each opens its Notion write-up
+export const projects = [
+  {
+    id: 'fleet',
+    title: 'Fleet Management System',
+    tags: ['Logistics', 'Data visualisation'],
+    body: 'Maintenance and fleet-operations tool for logistics teams, with a fleet control dashboard and maintenance ticketing.',
+    img: '/media/works/fleet.jpg',
+    href: 'https://opaque-blossom-298.notion.site/Fleet-Management-System-9b175bcdff0749a0a4b4f721e8b31277',
+  },
+  {
+    id: 'battery',
+    title: 'Battery power mode in vehicle',
+    tags: ['Automotive', 'Mobile app'],
+    body: 'A power-saving mode for an electric-vehicle companion app, across low, saving and charged states, designed with driving safety in mind.',
+    img: '/media/works/battery.jpg',
+    href: 'https://opaque-blossom-298.notion.site/Battery-power-mode-In-Vehicle-c27d51c0e4824b579034c79db8bb5b79',
+  },
+  {
+    id: 'byb',
+    title: 'BYB Service App',
+    tags: ['Marketplace', 'Website'],
+    body: 'Service-provider marketplace connecting businesses such as hospitals with vendors. Research, flows, visual language and prototypes tested with users.',
+    img: '/media/works/byb.jpg',
+    href: 'https://opaque-blossom-298.notion.site/BYB-Service-App-72dc0a9c2f584567bd40784ee45420da',
+  },
+  {
+    id: 'dashboard',
+    title: 'Dashboard Design',
+    tags: ['Logistics', 'Data visualisation'],
+    body: 'Shipment-tracking dashboard: research and flows, visual language, and prototypes validated through online usability testing.',
+    img: '/media/works/dashboard.jpg',
+    href: 'https://opaque-blossom-298.notion.site/Dashboard-Design-1c7a00c2cacc40f5b0ee7236fc44a8e3',
+  },
+  {
+    id: 'website',
+    title: 'Website Designing',
+    tags: ['Websites', 'Landing pages'],
+    body: 'Company websites that convey each business’s services and vision, including CedCommerce, a SaaS product site and CJ Darcl.',
+    img: '/media/works/website.jpg',
+    href: 'https://opaque-blossom-298.notion.site/Website-Designing-e86d2232bd504083aef46617f462cec6',
+  },
+  {
+    id: 'ecommerce',
+    title: 'E-commerce App',
+    tags: ['E-commerce', 'Mobile app'],
+    body: 'Shopping app for a health brand: browsing, cart and checkout, plus a profile with progress tracking and daily insights.',
+    img: '/media/works/ecommerce.jpg',
+    href: 'https://opaque-blossom-298.notion.site/E-commerce-App-cf7d2cb7c02445b29e3b4394783d2a4f',
+  },
+]
+
 export const caseStudies = [
   {
     slug: 'wear-it-right',

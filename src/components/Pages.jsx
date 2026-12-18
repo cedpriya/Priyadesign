@@ -3,7 +3,7 @@ import Link from './Link.jsx'
 import DocLayout, { real } from './DocLayout.jsx'
 import Slot from './Slot.jsx'
 import { ChoiceDemo, GridDemo, EditDemo } from './Demos.jsx'
-import { profile, works, caseStudies, services, fit, testimonials } from '../data/content.js'
+import { profile, works, projects, caseStudies, services, fit, testimonials } from '../data/content.js'
 import Wordmark from './Wordmark.jsx'
 
 const Arrow = ({ children }) => <span className="arrow" aria-hidden="true">{children}</span>
@@ -57,17 +57,33 @@ export function Home({ navigate }) {
 /* ---------- WORKS ---------- */
 export function Works({ navigate }) {
   const demos = { choice: <ChoiceDemo />, grid: <GridDemo />, edit: <EditDemo /> }
-  const sections = [['works-intro', 'Works'], ...works.map((w) => [`demo-${w.id}`, w.title])]
+  const sections = [['works-intro', 'Works'], ['projects', 'Projects'], ...works.map((w) => [`demo-${w.id}`, w.title])]
   return (
     <DocLayout page="works" sections={sections} navigate={navigate}>
       <article className="ab-col">
         <section id="works-intro" className="ab-card">
           <h1 className="ab-display">Works</h1>
-          <p className="ab-lead">Interactive component demos, small working recreations of patterns I have designed and built. Scroll down and try one.</p>
+          <p className="ab-lead">Selected projects across logistics, automotive, e-commerce and the web, followed by interactive demos of patterns I have designed and built.</p>
           <div className="ab-buttons">
             <a className="ab-btn" href={profile.email}>Get in touch</a>
             <a className="ab-btn" href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
             <a className="ab-btn" href={profile.resume} download="Priya_Singh_Resume.pdf">Resume</a>
+          </div>
+        </section>
+        <section id="projects" className="ab-card">
+          <h2 className="ab-title">Projects</h2>
+          <div className="wk-projects">
+            {projects.map((p) => (
+              <a className="wk-project" key={p.id} href={p.href} target="_blank" rel="noopener noreferrer">
+                <img src={p.img} alt="" loading="lazy" />
+                <div className="wk-project-body">
+                  <ul className="wk-tags">{p.tags.map((t) => <li key={t}>{t}</li>)}</ul>
+                  <h3>{p.title}</h3>
+                  <p>{p.body}</p>
+                  <span className="wk-open">View project <span aria-hidden="true">↗</span><span className="sr-only"> (opens in Notion, new tab)</span></span>
+                </div>
+              </a>
+            ))}
           </div>
         </section>
         {works.map((w) => (
