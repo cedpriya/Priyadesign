@@ -31,44 +31,6 @@ export const testimonials = [
   { text: '[A testimonial from a client about the outcome.]', by: '[Name, Role]' },
 ]
 
-const base = {
-  role: '[Your role]',
-  timeline: '[Months, Year]',
-  team: '[Team size and roles]',
-  tools: 'Figma, [Tool], [Tool]',
-  summary: '[One sentence on what this project is, who it is for, and the change it made.]',
-  problem: '[Describe the problem users or the business faced. What was broken, who felt it, and why it mattered.]',
-  goal: '[State the goal you set out to hit and how success would be measured.]',
-  metrics: [
-    { value: '[00%]', label: '[Headline metric]' },
-    { value: '[0x]', label: '[Second metric]' },
-    { value: '[0 wks]', label: '[Third metric]' },
-  ],
-  research: [
-    { title: '[Method one]', body: '[Interviews, surveys, audits. Who you spoke to and how many.]' },
-    { title: '[Method two]', body: '[What you observed or tested, and what surprised you.]' },
-    { title: '[Method three]', body: '[Competitive or analytics work that shaped the direction.]' },
-  ],
-  insight: '[Key insight, written like a sticky note.]',
-  process: [
-    { title: 'Discover', body: '[What happened in this phase.]' },
-    { title: 'Define', body: '[What happened in this phase.]' },
-    { title: 'Design', body: '[What happened in this phase.]' },
-    { title: 'Deliver', body: '[What happened in this phase.]' },
-  ],
-  solutions: [
-    { title: '[Feature one]', body: '[Explain the design decision, the options you weighed, and why this one won.]' },
-    { title: '[Feature two]', body: '[Explain how this feature supports inclusive, research-driven design.]' },
-  ],
-  results: [
-    { value: '[00%]', label: '[Result one]' },
-    { value: '[0x]', label: '[Result two]' },
-    { value: '[00]', label: '[Result three]' },
-  ],
-  quote: { text: '[A testimonial from a teammate or client about this project.]', by: '[Name, Role]' },
-  reflections: ['[Reflection one]', '[Reflection two]', '[What I would do next]'],
-}
-
 // Project cards on the Works page; each opens its Notion write-up
 export const projects = [
   {
@@ -244,5 +206,68 @@ export const caseStudies = [
     quote: null,
     reflections: [],
   },
-  { ...base, slug: 'case-study-three', n: '03', title: '[Case study three]', tag: '[Role · Year]', color: '#D3DDCB' },
+  {
+    slug: 'rail-maintenance-tool',
+    n: '03',
+    title: 'Rail Maintenance Tool',
+    tag: 'Web app · Rail planning',
+    color: '#D3DDCB',
+    role: 'Senior UX Designer',
+    tools: 'Figma, Miro, UserTesting.com, Jira',
+    summary:
+      'Redesigning a rail operator’s maintenance planning tool into one web workspace where planners add and manage track possessions, see conflicts early, and keep the impact on train schedules to a minimum.',
+    links: [],
+    hero: { src: '/case-studies/rmt/light.jpg', w: 1920, h: 1080, alt: 'The new RMT workspace in the light theme: a schematic of the track network above, possession and work order tables below.' },
+    problem:
+      'Rail networks run on tightly coupled schedules, so one unplanned track closure can ripple into service disruptions and safety risks. Planners and field crews worked in silos, across spreadsheets, a legacy system and email. There was no single source of truth for what was scheduled, who owned it, or what had changed, and the old interface was built for data entry, not for decisions under time pressure.',
+    goal:
+      'Bring possession planning into one web-based system, give planners a visual, conflict-aware view of the network, and cut unplanned possession conflicts by 40%, while making long-range planning possible.',
+    responsibilities: [],
+    metrics: [],
+    researchSub: '14 contextual interviews, five days of shadowing, a two-week diary study and an audit of the legacy system.',
+    research: [
+      { title: 'Too many places to look', body: 'The legacy audit found 23 separate screens that users touched to build a single schedule.' },
+      { title: 'Two users, two mental models', body: 'Planners work 4 to 12 weeks ahead and think in timelines. Field crews work on the day and think in tasks.' },
+      { title: 'Conflicts found too late', body: 'Double-booked crews and machines often surfaced only at pre-work safety briefings, hours before the job.' },
+    ],
+    insight: 'Make the invisible visible: conflicts, gaps and changes should show by default, not on request.',
+    processSub: 'Design thinking with planners and field crews, over three rounds of prototypes.',
+    process: [
+      { title: 'Empathize', body: 'Interviews, shadowing, a diary study and stakeholder workshops.' },
+      { title: 'Define', body: 'Personas, How Might We statements and five design principles, starting with one source of truth.' },
+      { title: 'Ideate', body: 'Crazy 8s, affinity mapping and an impact vs. feasibility matrix with engineering and operations.' },
+      { title: 'Prototype', body: 'Three rounds, from lo-fi wireframes to a hi-fi prototype, each tested before moving on.' },
+      { title: 'Test', body: 'Moderated usability testing with planners and field leads, with think-aloud and SUS scoring.' },
+    ],
+    solutions: [
+      {
+        title: 'A workspace planners arrange themselves',
+        body: 'Every screen is built from view panes. Planners split the workspace into up to four panes and fill each one from the same list of views: possession Gantt, possessions, work orders, requirements, switch clamps, bundling, impact assessment, fixed plant shuts, approvals and endorsements. Modules sit on the vertical bar and actions on the horizontal bar, and light or dark theme and the user’s current role are remembered.',
+        img: { src: '/case-studies/rmt/panes.jpg', w: 1920, h: 1080, alt: 'RMT workspace in the dark theme with a schematic above and a possession table below, and the Add More menu listing views to add to a pane.' },
+      },
+      {
+        title: 'Possessions in time and space',
+        body: 'The detailed possession Gantt plots every possession against both time and track location, so overlaps and nearby work are easy to spot. Fixed plant shuts and track maintenance machines can be switched on in the same view, to check that possessions line up with shuts and to see which possession a machine is covering on a given day.',
+        img: { src: '/case-studies/rmt/gantt.jpg', w: 1920, h: 1080, alt: 'Detailed possession Gantt: possession blocks plotted by week and track location, with Detailed View and Enable TMM toggles.' },
+      },
+      {
+        title: 'Approvals that come to you',
+        body: 'Approval and endorsement requests are generated automatically from time constraints and sent to the right user group. Anyone in the group can act, including in bulk, and everyone is notified of the outcome. A single notification panel sorts approvals, endorsements, warnings and information, and opening a change request moves the schematic to the possession it affects.',
+        img: { src: '/case-studies/rmt/approvals.jpg', w: 1920, h: 1080, alt: 'Approvals view with a column of approve checkmarks, and the notification panel open on the Approvals tab.' },
+      },
+    ],
+    resultsSub: 'Final usability testing with 12 participants: 6 planners and 6 field leads, across two sites.',
+    results: [
+      { value: '92%', label: 'Task completion, up from 61%' },
+      { value: '4.4×', label: 'Faster schedule build, from about 47 to 11 minutes' },
+      { value: '78', label: 'SUS usability score, up from 41' },
+      { value: '0', label: 'Conflict oversights, down from 8 on average' },
+    ],
+    quote: null,
+    reflections: [
+      'Two very different users in one system need a role-based structure, not a compromise.',
+      'The biggest wins came from making hidden information visible, not from adding features.',
+      'Colour-blind safe conflict indicators came out of testing with real users, not a checklist.',
+    ],
+  },
 ]

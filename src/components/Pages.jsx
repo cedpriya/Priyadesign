@@ -306,16 +306,16 @@ export function CaseStudy({ study, navigate, nextStudy }) {
       </Sec>
 
       {hasResults && (
-        <Sec id="results" n="05" title="Results" sub="What changed once it was live.">
+        <Sec id="results" n="05" title="Results" sub={study.resultsSub || 'What changed once it was live.'}>
           {study.results?.length > 0 && (
-            <div className="cards3">
+            <div className="cards4" style={{ '--cols': Math.min(study.results.length, 4) }}>
               {study.results.map((r) => (
                 <div className="result" key={r.label}><strong>{r.value}</strong><span>{r.label}</span></div>
               ))}
             </div>
           )}
           {(study.quote || study.reflections?.length > 0) && (
-            <div className="two wide">
+            <div className="two wide" style={study.quote && study.reflections?.length ? undefined : { gridTemplateColumns: '1fr' }}>
               {study.quote && <blockquote className="card quote"><p>{study.quote.text}</p><cite>{study.quote.by}</cite></blockquote>}
               {study.reflections?.length > 0 && <div className="learned"><h3>WHAT I LEARNED</h3><ul>{study.reflections.map((r) => <li key={r}>{r}</li>)}</ul></div>}
             </div>
