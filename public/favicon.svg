@@ -1,8 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <style>
-    .p{fill:none;stroke:#201F1C;stroke-width:3.8;stroke-linecap:round;stroke-linejoin:round}
-    @media (prefers-color-scheme:dark){.p{stroke:#F4F3F0}}
+    .t{fill:#201F1C}.p{fill:none;stroke:#F4F3F0;stroke-width:6.5;stroke-linecap:round;stroke-linejoin:round}
+    @media (prefers-color-scheme:dark){.t{fill:#F4F3F0}.p{stroke:#201F1C}}
   </style>
-  <!-- plain single-stroke P, centred in the tile -->
-  <path class="p" d="M10.5 27.5V4.5h7.5a7 7 0 0 1 0 14h-7.5"/>
+  <!-- solid tile with a single-stroke P, so it reads on any tab bar -->
+  <rect class="t" width="64" height="64" rx="14"/>
+  <path class="p" d="M20.5 49V15h12a11 11 0 0 1 0 22h-12"/>
 </svg>
