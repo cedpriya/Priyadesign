@@ -2,8 +2,7 @@ import { useRef, useState } from 'react'
 import Link from './Link.jsx'
 import DocLayout, { real } from './DocLayout.jsx'
 import Slot from './Slot.jsx'
-import { ChoiceDemo, GridDemo, EditDemo } from './Demos.jsx'
-import { profile, works, projects, caseStudies, services, fit, testimonials } from '../data/content.js'
+import { profile, projects, caseStudies, services, fit, testimonials } from '../data/content.js'
 import Wordmark from './Wordmark.jsx'
 
 const Arrow = ({ children }) => <span className="arrow" aria-hidden="true">{children}</span>
@@ -33,7 +32,7 @@ export function Home({ navigate }) {
             width="800"
             height="975"
             alt="Priya's ID badge on a lanyard: a black-and-white photo of her with a yellow flower in her hair, with yellow sparkles beside it."
-            fetchpriority="high"
+            fetchPriority="high"
           />
           <svg className="stamp" viewBox="0 0 120 120" role="img" aria-label="6+ years: engineer, UX design, empathy tested, AI">
             <defs><path id="stamp-ring" d="M60 60 m-43 0 a43 43 0 1 1 86 0 a43 43 0 1 1 -86 0" /></defs>
@@ -56,14 +55,13 @@ export function Home({ navigate }) {
 
 /* ---------- WORKS ---------- */
 export function Works({ navigate }) {
-  const demos = { choice: <ChoiceDemo />, grid: <GridDemo />, edit: <EditDemo /> }
-  const sections = [['works-intro', 'Works'], ['projects', 'Projects'], ...works.map((w) => [`demo-${w.id}`, w.title])]
+  const sections = [['works-intro', 'Works'], ['projects', 'Projects']]
   return (
     <DocLayout page="works" sections={sections} navigate={navigate}>
       <article className="ab-col">
         <section id="works-intro" className="ab-card">
           <h1 className="ab-display">Works</h1>
-          <p className="ab-lead">Selected projects across logistics, automotive, e-commerce and the web, followed by interactive demos of patterns I have designed and built.</p>
+          <p className="ab-lead">Selected projects across logistics, automotive, e-commerce and the web.</p>
           <div className="ab-buttons">
             <a className="ab-btn" href={profile.email}>Get in touch</a>
             <a className="ab-btn" href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
@@ -86,16 +84,6 @@ export function Works({ navigate }) {
             ))}
           </div>
         </section>
-        {works.map((w) => (
-          <section id={`demo-${w.id}`} className="ab-card" key={w.id}>
-            <h2 className="ab-title">{w.title}</h2>
-            <p className="ab-text">{w.body}</p>
-            <figure className="wk-figure">
-              <div className="wk-demo">{demos[w.id]}</div>
-              {real(w.project) && <figcaption>{w.project}</figcaption>}
-            </figure>
-          </section>
-        ))}
       </article>
     </DocLayout>
   )

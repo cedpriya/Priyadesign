@@ -31,12 +31,6 @@ export const testimonials = [
   { text: '[A testimonial from a client about the outcome.]', by: '[Name, Role]' },
 ]
 
-export const works = [
-  { id: 'choice', title: 'Choice mechanic', project: '[Project name]', body: 'Click the page to turn it and reveal choices. Picking one animates the decision into the next line.' },
-  { id: 'grid', title: 'Reveal grid', project: '[Project name]', body: 'A hidden grid shows up under your cursor and fades as you move away.' },
-  { id: 'edit', title: 'Focused editing', project: '[Project name]', body: 'Click a section to open an editing drawer with a live preview and a published view.' },
-]
-
 const base = {
   role: '[Your role]',
   timeline: '[Months, Year]',
