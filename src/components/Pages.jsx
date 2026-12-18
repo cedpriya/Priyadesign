@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react'
 import Link from './Link.jsx'
 import Slot from './Slot.jsx'
 import { ChoiceDemo, GridDemo, EditDemo } from './Demos.jsx'
@@ -82,47 +83,130 @@ export function CaseList({ navigate }) {
 }
 
 /* ---------- ABOUT ---------- */
-export function About({ navigate }) {
-  return (
-    <div className="page scroll">
-      <div className="inner about">
-        <Link className="back back-t" to="/" navigate={navigate}>Home <Arrow>↑</Arrow></Link>
-        <h1 className="big huge">About</h1>
-        <div className="about-top">
-          <div>
-            {profile.bio.map((p) => <p className="bio" key={p}>{p}</p>)}
-            <div className="icons">
-              <a className="icon-btn y" href={profile.linkedin} aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="3" width="18" height="18" rx="3" /><path d="M8 10v7M8 7v.01M12 17v-4a2.5 2.5 0 0 1 5 0v4M12 10v7" /></svg></a>
-              <a className="icon-btn t" href={profile.resume} aria-label="Resume"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" /><path d="M14 3v5h5M9 13h6M9 17h6" /></svg></a>
-              <a className="icon-btn p" href={profile.email} aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3 7l9 6 9-6" /></svg></a>
-              <a className="icon-btn y" href={profile.behance} aria-label="Behance"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 7h4.5a2.5 2.5 0 0 1 0 5H3zM3 12h5a2.5 2.5 0 0 1 0 5H3zM14 14h7a3.5 3.5 0 1 0-1 2.5M15 8h5" /></svg></a>
-            </div>
-          </div>
-          <blockquote className="card quote"><p>{testimonials[0].text}</p><cite>{testimonials[0].by}</cite></blockquote>
-        </div>
+// Placeholder copy still in [brackets] is left out of the page until it is filled in.
+const real = (s) => s && !s.trim().startsWith('[')
 
-        <h2 className="sub">What I do</h2>
-        <div className="cards3 cards2">
-          {services.map((h) => (
-            <div className="card pad" key={h.title}><h3>{h.title}</h3><p>{h.body}</p></div>
+const Icon = ({ d }) => (
+  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">{d}</svg>
+)
+const ICONS = {
+  linkedin: <><rect x="3" y="3" width="18" height="18" rx="3" /><path d="M8 10v7M8 7v.01M12 17v-4a2.5 2.5 0 0 1 5 0v4M12 10v7" /></>,
+  resume: <><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" /><path d="M14 3v5h5M9 13h6M9 17h6" /></>,
+  email: <><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3 7l9 6 9-6" /></>,
+  behance: <path d="M3 7h4.5a2.5 2.5 0 0 1 0 5H3zM3 12h5a2.5 2.5 0 0 1 0 5H3zM14 14h7a3.5 3.5 0 1 0-1 2.5M15 8h5" />,
+}
+
+const Quote = ({ t }) => (
+  <figure className="ab-quote">
+    <blockquote>“{t.text}”</blockquote>
+    <figcaption>— {t.by}</figcaption>
+  </figure>
+)
+
+export function About({ navigate }) {
+  const good = fit.good.filter(real)
+  const poor = fit.poor.filter(real)
+  const quotes = testimonials.filter((t) => real(t.text))
+  const sections = [
+    ['about', 'About'],
+    ['what-i-do', 'What I do'],
+    ...(good.length || poor.length ? [['fit', "Where I'm a strong fit"]] : []),
+    ['contact', 'Get in touch'],
+  ]
+  const studies = caseStudies.filter((c) => real(c.title))
+
+  const scroller = useRef(null)
+  const [active, setActive] = useState('about')
+  useEffect(() => {
+    const el = scroller.current
+    if (!el) return
+    const onScroll = () => {
+      const atEnd = el.scrollTop + el.clientHeight >= el.scrollHeight - 4
+      let cur = sections[0][0]
+      for (const [id] of sections) {
+        const s = el.querySelector(`#${id}`)
+        if (s && s.offsetTop - el.scrollTop <= el.clientHeight * 0.35) cur = id
+      }
+      setActive(atEnd ? sections[sections.length - 1][0] : cur)
+    }
+    onScroll()
+    el.addEventListener('scroll', onScroll, { passive: true })
+    return () => el.removeEventListener('scroll', onScroll)
+  }, [sections.length])
+  const jump = (id) => {
+    const el = scroller.current
+    const s = el?.querySelector(`#${id}`)
+    if (s) el.scrollTo({ top: s.offsetTop - el.querySelector('.ab-col').offsetTop, behavior: 'smooth' })
+  }
+
+  return (
+    <div className="page about-page">
+      <div className="ab-scroll scroll" ref={scroller}>
+        <article className="ab-col">
+          <section id="about" className="ab-card">
+            <div className="ab-head">
+              <h1 className="ab-display">About</h1>
+              <div className="ab-icons">
+                <a className="ab-icon" href={profile.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile (opens in a new tab)"><Icon d={ICONS.linkedin} /></a>
+                <a className="ab-icon" href={profile.resume} target="_blank" rel="noopener noreferrer" aria-label="Resume, PDF (opens in a new tab)"><Icon d={ICONS.resume} /></a>
+                <a className="ab-icon" href={profile.email} aria-label="Email"><Icon d={ICONS.email} /></a>
+                <a className="ab-icon" href={profile.behance} target="_blank" rel="noopener noreferrer" aria-label="Behance (opens in a new tab)"><Icon d={ICONS.behance} /></a>
+              </div>
+            </div>
+            {quotes[0] && <Quote t={quotes[0]} />}
+            {profile.bio.map((p, i) => <p key={p} className={i === 0 ? 'ab-lead' : 'ab-text'}>{p}</p>)}
+          </section>
+
+          <section id="what-i-do" className="ab-card">
+            <h2 className="ab-title">What I do</h2>
+            <div className="ab-services">
+              {services.map((s) => (
+                <div className="ab-inset" key={s.title}><h3>{s.title}</h3><p>{s.body}</p></div>
+              ))}
+            </div>
+          </section>
+
+          {(good.length > 0 || poor.length > 0) && (
+            <section id="fit" className="ab-card">
+              <h2 className="ab-title">Where I'm a strong fit</h2>
+              {good.length > 0 && <><p className="ab-text">I'm likely a strong fit when:</p><div className="ab-inset"><ul>{good.map((x) => <li key={x}>{x}</li>)}</ul></div></>}
+              {poor.length > 0 && <><p className="ab-text">I'm probably not the right fit when:</p><div className="ab-inset"><ul>{poor.map((x) => <li key={x}>{x}</li>)}</ul></div></>}
+            </section>
+          )}
+
+          <section id="contact" className="ab-card">
+            <h2 className="ab-title">Get in touch</h2>
+            {quotes[1] && <Quote t={quotes[1]} />}
+            <p className="ab-text">If you're building complex enterprise or AI products and want them to feel clear and trustworthy, I'd love to hear about it.</p>
+            <div className="ab-buttons">
+              <a className="ab-btn" href={profile.email}>Email me →</a>
+              <a className="ab-btn" href={profile.resume} download="Priya_Singh_Resume.pdf">Download resume →</a>
+              <Link className="ab-btn" to="/case-studies" navigate={navigate}>See case studies →</Link>
+              <a className="ab-btn" href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn →</a>
+            </div>
+          </section>
+        </article>
+      </div>
+
+      <Link className="back back-t ab-back" to="/" navigate={navigate}>Home <Arrow>↑</Arrow></Link>
+
+      <span className="ab-brand">{profile.name}</span>
+      <nav className="ab-nav" aria-label="Pages">
+        <Link className="ab-nav-link" to="/" navigate={navigate}>Home</Link>
+        <Link className="ab-nav-link" to="/case-studies" navigate={navigate}>Case Studies</Link>
+        {studies.map((c) => <Link key={c.slug} className="ab-nav-link sub" to={`/case-studies/${c.slug}`} navigate={navigate}>{c.title}</Link>)}
+        <Link className="ab-nav-link on" to="/about" navigate={navigate} aria-current="page">About</Link>
+        <Link className="ab-nav-link" to="/works" navigate={navigate}>Works</Link>
+      </nav>
+
+      <aside className="ab-rail" aria-label="Contents">
+        <span className="ab-rail-head">CONTENTS</span>
+        <div className="ab-rail-list">
+          {sections.map(([id, label]) => (
+            <button key={id} className={`ab-rail-link ${active === id ? 'on' : ''}`} aria-current={active === id ? 'true' : undefined} onClick={() => jump(id)}>{label}</button>
           ))}
         </div>
-
-        <h2 className="sub">Where I'm a strong fit</h2>
-        <div className="fit">
-          <div className="card pad"><h3>Good fit</h3><ul>{fit.good.map((x) => <li key={x}>{x}</li>)}</ul></div>
-          <div className="card pad"><h3>Less of a fit</h3><ul>{fit.poor.map((x) => <li key={x}>{x}</li>)}</ul></div>
-        </div>
-
-        <h2 className="sub">Get in touch</h2>
-        <blockquote className="card quote note"><p>{testimonials[1].text}</p><cite>{testimonials[1].by}</cite></blockquote>
-        <div className="ctas">
-          <a className="pill solid" href={profile.email}>Say hello</a>
-          <a className="pill t" href={profile.resume}>View resume</a>
-          <a className="pill p" href={profile.linkedin}>LinkedIn</a>
-          <a className="pill y" href={profile.behance}>Behance</a>
-        </div>
-      </div>
+      </aside>
     </div>
   )
 }
