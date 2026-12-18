@@ -14,6 +14,53 @@ export const profile = {
   resume: '/Priya_Singh_Resume.pdf',
 }
 
+// Work history for the About page, newest first (from the resume)
+export const experience = [
+  {
+    company: 'Optym',
+    role: 'Senior UX Designer',
+    dates: 'Jan 2024 – Present',
+    domains: ['Rail maintenance', 'Fleet operations', 'AI'],
+    points: [
+      'Own end-to-end UX for rail maintenance and fleet operations products used by global clients, covering equipment tracking, maintenance scheduling and reporting.',
+      'Design train graph visualisations and AI-assisted workflows that turn complex operational data into clear, actionable interfaces.',
+      'Build and maintain the product design system: semantic tokens, light and dark themes, component states and accessibility, delivered with front-end engineers on MUI.',
+      'Partner with PMs, engineers and data scientists to turn AI capabilities into user value, and present trade-offs to senior stakeholders.',
+    ],
+  },
+  {
+    company: 'Tata Elxsi',
+    role: 'Senior UX Designer',
+    dates: 'Nov 2021 – Dec 2023',
+    domains: ['Healthcare', 'Automotive'],
+    points: [
+      'Led end-to-end UX for enterprise healthcare and automotive products across several concurrent initiatives, from discovery to delivery.',
+      'Designed Power BI dashboards and data portals that gave non-technical stakeholders clear, self-serve analytics.',
+      'Ran user research and heuristic evaluations, and built interactive prototypes to validate designs before development.',
+    ],
+  },
+  {
+    company: 'CJ Darcl Logistics',
+    role: 'UI/UX Designer',
+    dates: 'Apr 2021 – Nov 2021',
+    domains: ['Logistics', 'Fleet'],
+    points: [
+      'Led UX for a logistics driver app that simplified load and unload workflows.',
+      'Designed fleet management portals with Power BI dashboards.',
+    ],
+  },
+  {
+    company: 'Cedcoss Technologies',
+    role: 'UI/Web Designer',
+    dates: 'Feb 2019 – Mar 2021',
+    domains: ['E-commerce', 'Web'],
+    points: [
+      'Designed UI/UX for e-commerce platforms and progressive web apps.',
+      'Designed landing pages and cross-platform components, working closely with developers.',
+    ],
+  },
+]
+
 export const services = [
   { title: 'AI experience design', body: 'AI-assisted workflows, recommendation and predictive-insight UX, and copilot patterns, with human-in-the-loop approval, explainability and trust built in.' },
   { title: 'Enterprise UX', body: 'End-to-end UX for B2B SaaS: interaction design, information architecture, workflow automation, data visualisation and role-based operational dashboards.' },

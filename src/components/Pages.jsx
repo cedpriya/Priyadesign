@@ -2,7 +2,7 @@ import { useRef, useState } from 'react'
 import Link from './Link.jsx'
 import DocLayout, { real } from './DocLayout.jsx'
 import Slot from './Slot.jsx'
-import { profile, projects, caseStudies, services, fit, testimonials } from '../data/content.js'
+import { profile, projects, caseStudies, experience, services, fit, testimonials } from '../data/content.js'
 import Wordmark from './Wordmark.jsx'
 
 const Arrow = ({ children }) => <span className="arrow" aria-hidden="true">{children}</span>
@@ -145,6 +145,7 @@ export function About({ navigate }) {
   const quotes = testimonials.filter((t) => real(t.text))
   const sections = [
     ['about', 'About'],
+    ['experience', 'Experience'],
     ['what-i-do', 'What I do'],
     ...(good.length || poor.length ? [['fit', "Where I'm a strong fit"]] : []),
     ['contact', 'Get in touch'],
@@ -165,6 +166,22 @@ export function About({ navigate }) {
           </div>
           {quotes[0] && <Quote t={quotes[0]} />}
           {profile.bio.map((p, i) => <p key={p} className={i === 0 ? 'ab-lead' : 'ab-text'}>{p}</p>)}
+        </section>
+
+        <section id="experience" className="ab-card">
+          <h2 className="ab-title">Experience</h2>
+          <div className="ab-jobs">
+            {experience.map((j) => (
+              <div className="ab-inset ab-job" key={j.company}>
+                <div className="ab-job-head">
+                  <h3>{j.role} <span>· {j.company}</span></h3>
+                  <span className="ab-job-dates">{j.dates}</span>
+                </div>
+                <ul className="wk-tags">{j.domains.map((d) => <li key={d}>{d}</li>)}</ul>
+                <ul>{j.points.map((p) => <li key={p}>{p}</li>)}</ul>
+              </div>
+            ))}
+          </div>
         </section>
 
         <section id="what-i-do" className="ab-card">

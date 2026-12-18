@@ -154,6 +154,15 @@ h3{font-size:1.5rem;font-weight:500;letter-spacing:-.01em;line-height:1.2}
 .ab-inset{max-width:43.6rem;padding:1.25rem;border-radius:0.375rem;background:var(--inset-bg);border:1px solid var(--inset-bd)}
 .ab-inset ul{margin:0;padding-left:1.25rem;font-size:1rem;line-height:1.6;color:var(--ink-2)}
 .ab-inset li+li{margin-top:0.5rem}
+/* experience: one inset card per company, newest first */
+.ab-jobs{display:flex;flex-direction:column;gap:1.25rem}
+.ab-job{max-width:none;display:flex;flex-direction:column;gap:0.75rem}
+.ab-job-head{display:flex;align-items:baseline;justify-content:space-between;gap:0.5rem 1rem;flex-wrap:wrap}
+.ab-job h3{font-size:1.25rem;font-weight:500;letter-spacing:normal;line-height:1.3}
+.ab-job h3 span{font-weight:400;color:var(--muted)}
+.ab-job-dates{font-size:0.875rem;color:var(--muted);white-space:nowrap}
+.ab-job .wk-tags{padding-left:0}
+.ab-job .wk-tags li{margin-top:0;background:var(--surface);border:1px solid var(--inset-bd)}
 .ab-services{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem}
 .ab-services .ab-inset{max-width:none}
 .ab-services h3{font-size:1.25rem;font-weight:500;letter-spacing:normal;line-height:1.3}
