@@ -88,7 +88,6 @@ export default function App() {
 
       <ThemeToggle theme={theme} setTheme={setTheme} tokensOpen={tokensOpen} toggleTokens={() => setTokensOpen((o) => !o)} />
       <TokensLog open={tokensOpen} theme={theme} onClose={() => setTokensOpen(false)} />
-      <svg className="grain" aria-hidden="true"><filter id="g"><feTurbulence type="fractalNoise" baseFrequency="0.85 0.65" numOctaves="2" seed="4" /><feColorMatrix values="0 0 0 0 .42  0 0 0 0 .32  0 0 0 0 .2  0 0 0 .9 -.28" /></filter><rect width="100%" height="100%" filter="url(#g)" /></svg>
     </div>
   )
 }

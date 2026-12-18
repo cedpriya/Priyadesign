@@ -81,7 +81,7 @@ export const caseStudies = [
     n: '01',
     title: 'Wear it Right',
     tag: 'iPad + Mobile app',
-    color: '#B66DFF',
+    color: '#C9BCEB',
     role: 'UX Designer',
     tools: 'Figma',
     summary:
@@ -145,6 +145,6 @@ export const caseStudies = [
     quote: null,
     reflections: [],
   },
-  { ...base, slug: 'case-study-two', n: '02', title: '[Case study two]', tag: '[Role · Year]', color: '#FFD83A' },
-  { ...base, slug: 'case-study-three', n: '03', title: '[Case study three]', tag: '[Role · Year]', color: '#EBBC72' },
+  { ...base, slug: 'case-study-two', n: '02', title: '[Case study two]', tag: '[Role · Year]', color: '#E8DCC6' },
+  { ...base, slug: 'case-study-three', n: '03', title: '[Case study three]', tag: '[Role · Year]', color: '#D3DDCB' },
 ]

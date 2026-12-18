@@ -1,4 +1,3 @@
-import Logo from './Logo.jsx'
 import Link from './Link.jsx'
 import Slot from './Slot.jsx'
 import { ChoiceDemo, GridDemo, EditDemo } from './Demos.jsx'
@@ -11,17 +10,13 @@ export function Home({ navigate }) {
   return (
     <div className="page home">
       <header className="brand">
-        <Logo />
-        <div className="brand-text">PORTFOLIO<br /><span>Vol. 2026 · UX + AI</span></div>
+        <span className="brand-name">{profile.name}</span>
+        <span className="brand-role">Portfolio · 2026</span>
       </header>
 
       <div className="hero">
-        <span className="hello">hello, I'm</span>
-        <video className="name-video" autoPlay muted loop playsInline poster="/media/name-poster.png" aria-label={`${profile.name} written out in serif type, twined with purple roses`}>
-          <source src="/media/name.webm" type="video/webm" />
-          <source src="/media/name.mp4" type="video/mp4" />
-        </video>
-        <h1 className="sr-only">Hi, I'm {profile.name}.</h1>
+        <p className="hero-kicker">6+ years · Enterprise SaaS · AI</p>
+        <h1 className="display">Hi, I'm {profile.name.split(' ')[0]}.</h1>
         <p className="tagline">{profile.tagline}</p>
         <p className="pick">Pick a direction.</p>
       </div>
@@ -30,8 +25,6 @@ export function Home({ navigate }) {
       <Link className="edge edge-r" to="/case-studies" navigate={navigate}>Case studies <Arrow>→</Arrow></Link>
       <Link className="edge edge-b" to="/about" navigate={navigate}>About me <Arrow>↓</Arrow></Link>
 
-      <svg className="spark s1" aria-hidden="true" viewBox="0 0 150 150"><path d="M95 10 C99 48 108 58 142 63 C108 68 99 78 95 116 C91 78 82 68 48 63 C82 58 91 48 95 10Z" /></svg>
-      <svg className="spark s2" aria-hidden="true" viewBox="0 0 150 150"><path d="M95 10 C99 48 108 58 142 63 C108 68 99 78 95 116 C91 78 82 68 48 63 C82 58 91 48 95 10Z" /></svg>
     </div>
   )
 }
@@ -124,7 +117,7 @@ export function About({ navigate }) {
         <h2 className="sub">Get in touch</h2>
         <blockquote className="card quote note"><p>{testimonials[1].text}</p><cite>{testimonials[1].by}</cite></blockquote>
         <div className="ctas">
-          <a className="pill y" href={profile.email}>Say hello</a>
+          <a className="pill solid" href={profile.email}>Say hello</a>
           <a className="pill t" href={profile.resume}>View resume</a>
           <a className="pill p" href={profile.linkedin}>LinkedIn</a>
           <a className="pill y" href={profile.behance}>Behance</a>
@@ -165,14 +158,13 @@ export function CaseStudy({ study, navigate, nextStudy }) {
     <div className="cs-inner">
       <div className="cs-bar">
         <Link className="back-inline" to="/case-studies" navigate={navigate}><Arrow>←</Arrow> Case studies</Link>
-        <Logo size={64} />
         <nav className="anchors" aria-label="Sections">
           {anchors.map((a, i) => <button key={a} className={`pill c${i % 3}`} onClick={() => go(a)}>{a[0].toUpperCase() + a.slice(1)}</button>)}
         </nav>
       </div>
 
       <header className="cs-hero">
-        <span className="hello">case study {study.n}</span>
+        <span className="kicker">Case study {study.n}</span>
         <h1>{study.title}</h1>
         <p className="cs-summary">{study.summary}</p>
         <dl className="meta" style={{ '--cols': meta.length }}>
