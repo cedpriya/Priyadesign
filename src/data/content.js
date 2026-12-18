@@ -217,7 +217,7 @@ export const caseStudies = [
     summary:
       'Redesigning a rail operator’s maintenance planning tool into one web workspace where planners add and manage track possessions, see conflicts early, and keep the impact on train schedules to a minimum.',
     links: [],
-    hero: { src: '/case-studies/rmt/light.jpg', w: 1920, h: 1080, alt: 'The new RMT workspace in the light theme: a schematic of the track network above, possession and work order tables below.' },
+    hero: { src: '/case-studies/rmt/schematic.jpg', w: 1916, h: 995, alt: 'RMT schematic view: a track network diagram with possessions highlighted in green, a timeline player below it, and the possessions table underneath.' },
     problem:
       'Rail networks run on tightly coupled schedules, so one unplanned track closure can ripple into service disruptions and safety risks. Planners and field crews worked in silos, across spreadsheets, a legacy system and email. There was no single source of truth for what was scheduled, who owned it, or what had changed, and the old interface was built for data entry, not for decisions under time pressure.',
     goal:
@@ -246,9 +246,9 @@ export const caseStudies = [
         img: { src: '/case-studies/rmt/panes.jpg', w: 1920, h: 1080, alt: 'RMT workspace in the dark theme with a schematic above and a possession table below, and the Add More menu listing views to add to a pane.' },
       },
       {
-        title: 'Possessions in time and space',
-        body: 'The detailed possession Gantt plots every possession against both time and track location, so overlaps and nearby work are easy to spot. Fixed plant shuts and track maintenance machines can be switched on in the same view, to check that possessions line up with shuts and to see which possession a machine is covering on a given day.',
-        img: { src: '/case-studies/rmt/gantt.jpg', w: 1920, h: 1080, alt: 'Detailed possession Gantt: possession blocks plotted by week and track location, with Detailed View and Enable TMM toggles.' },
+        title: 'Every possession on one timeline',
+        body: 'The possession Gantt lays out every possession on one timeline: corridor possessions in the top rows, location-level work underneath, and each type of work in its own colour. Filters for possession limit, asset category and shut category, plus Hide Empty Rows, keep dense schedules readable, and zoom moves from a single day to the whole period. Fixed plant shuts and track maintenance machines can be switched on in the same view, to check that work lines up with shuts.',
+        img: { src: '/case-studies/rmt/gantt.jpg', w: 1916, h: 995, alt: 'RMT Gantt view: a corridor outage bar in the top rows, colour-coded work bars on location rows below on an hourly timeline, with filters above and the possessions table underneath.' },
       },
       {
         title: 'Approvals that come to you',
