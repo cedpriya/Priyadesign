@@ -164,7 +164,7 @@ export function CaseStudy({ study, navigate, nextStudy }) {
       </div>
 
       <header className="cs-hero">
-        <span className="kicker">Case study {study.n}</span>
+        <span className="kicker">CASE STUDY {study.n}</span>
         <h1>{study.title}</h1>
         <p className="cs-summary">{study.summary}</p>
         <dl className="meta" style={{ '--cols': meta.length }}>
