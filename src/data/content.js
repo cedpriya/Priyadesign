@@ -226,8 +226,8 @@ export const caseStudies = [
     solutions: [
       {
         title: 'Possessions above, work below',
-        body: 'Corridor possessions (CD3, CD4, CD5, YD1) sit in the top rows, and location-level work sits underneath on the same time axis. Because the work lines up under its possession, a job outside its window stands out without opening a record.',
-        img: { src: '/case-studies/trackmax/canvas.jpg', w: 1250, h: 380, alt: 'Gantt canvas: a CD4 outage bar across the top rows, with RG3, MFBW and RTP Project bars on location rows below.' },
+        body: 'Corridor-level possessions sit in the top rows, and location-level work sits underneath on the same time axis. Because the work lines up under its possession, a job outside its window stands out without opening a record.',
+        img: { src: '/case-studies/trackmax/canvas.jpg', w: 1250, h: 380, alt: 'Gantt canvas: a corridor outage bar across the top rows, with RG3, MFBW and RTP Project bars on location rows below.' },
       },
       {
         title: 'Colour and filters for dense schedules',
