@@ -27,7 +27,7 @@ export function Home({ navigate }) {
             src="/media/priya-badge.png"
             width="800"
             height="975"
-            alt="Priya's ID badge on a lanyard: a black-and-white photo of her with a yellow flower in her hair, a 'Vibe coding now' music player and yellow sparkles."
+            alt="Priya's ID badge on a lanyard: a black-and-white photo of her with a yellow flower in her hair, with yellow sparkles beside it."
             fetchpriority="high"
           />
           <svg className="stamp" viewBox="0 0 120 120" role="img" aria-label="6+ years: UX design, empathy tested, enterprise SaaS and AI">
