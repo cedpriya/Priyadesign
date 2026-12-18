@@ -4,6 +4,7 @@ import DocLayout, { real } from './DocLayout.jsx'
 import Slot from './Slot.jsx'
 import { profile, projects, caseStudies, experience, services, fit, testimonials } from '../data/content.js'
 import Wordmark from './Wordmark.jsx'
+import GetInTouch from './GetInTouch.jsx'
 
 const Arrow = ({ children }) => <span className="arrow" aria-hidden="true">{children}</span>
 
@@ -63,9 +64,8 @@ export function Works({ navigate }) {
           <h1 className="ab-display">Works</h1>
           <p className="ab-lead">Selected projects across logistics, automotive, e-commerce and the web.</p>
           <div className="ab-buttons">
-            <a className="ab-btn" href={profile.email}>Get in touch</a>
-            <a className="ab-btn" href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
-            <a className="ab-btn" href={profile.resume} download="Priya_Singh_Resume.pdf">Resume</a>
+            <GetInTouch />
+            <a className="ab-btn" href={profile.resume} download="Priya_Singh_Resume.pdf">Download resume</a>
           </div>
         </section>
         <section id="projects" className="ab-card">
@@ -206,10 +206,9 @@ export function About({ navigate }) {
           {quotes[1] && <Quote t={quotes[1]} />}
           <p className="ab-text">If you're building complex enterprise or AI products and want them to feel clear and trustworthy, I'd love to hear about it.</p>
           <div className="ab-buttons">
-            <a className="ab-btn" href={profile.email}>Email me →</a>
+            <GetInTouch label="Get in touch →" />
             <a className="ab-btn" href={profile.resume} download="Priya_Singh_Resume.pdf">Download resume →</a>
             <Link className="ab-btn" to="/case-studies" navigate={navigate}>See case studies →</Link>
-            <a className="ab-btn" href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn →</a>
           </div>
         </section>
       </article>
