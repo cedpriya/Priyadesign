@@ -101,9 +101,19 @@ export function CaseList({ navigate }) {
     lock.current = Date.now() + 800
     go(i + (d > 0 ? 1 : -1))
   }
+  // sideways swipe, for touch screens large enough to get the carousel
+  const touch = useRef(null)
+  const onTouchStart = (e) => { touch.current = e.touches.length === 1 ? [e.touches[0].clientX, e.touches[0].clientY] : null }
+  const onTouchEnd = (e) => {
+    if (!touch.current) return
+    const dx = e.changedTouches[0].clientX - touch.current[0]
+    const dy = e.changedTouches[0].clientY - touch.current[1]
+    touch.current = null
+    if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy)) go(i + (dx < 0 ? 1 : -1))
+  }
   return (
     <DocLayout page="cases" navigate={navigate} scroll={false}>
-      <div className="cl-stage" onWheel={onWheel}>
+      <div className="cl-stage" onWheel={onWheel} onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
         <h1 className="sr-only">Case Studies</h1>
         <div className="cl-track" style={{ '--i': i }}>
           {studies.map((c, n) => (

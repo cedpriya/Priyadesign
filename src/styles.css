@@ -1,4 +1,5 @@
-/* Authored at a 1440 x 900 design size; 1rem scales with the viewport (16px at 1440 x 900). */
+/* Authored at a 1440 x 900 design size; 1rem scales with the viewport (16px at 1440 x 900).
+   Short windows never push it below 13px, and small screens switch to the compact layout at the end. */
 :root{
   --font-head:'Plus Jakarta Sans',system-ui,sans-serif;
   --font-body:'Figtree',system-ui,sans-serif;
@@ -15,7 +16,10 @@
   --ink-2:#4F4D48;--card-bd:rgba(255,255,255,.55);--inset-bg:rgba(32,31,28,.04);--inset-bd:rgba(32,31,28,.12);
   --card-sh:0 8px 28px -8px rgba(30,27,24,.05),0 2px 8px -3px rgba(30,27,24,.035);--ctl-sh:0 1px 4px -1px rgba(30,27,24,.04);
   --ease:cubic-bezier(.65,0,.35,1);
-  font-size:min(1.1111vw,1.7778vh);
+  --fs:min(1.1111vw,max(1.7778vh,13px));
+  /* centres the 90rem-wide page layout on screens wider than the design's proportions */
+  --ox:max(0px,calc((100vw - 90rem)/2));
+  font-size:var(--fs);
 }
 :root[data-theme="dark"]{
   --bg:#151411;--card:#201F1C;--ink:#F4F3F0;--muted:#B2AFA8;--line:#32302C;--sel:#32302C;
@@ -43,7 +47,7 @@ a{color:inherit;text-decoration:none}
 /* ---------- spatial frames ---------- */
 .frame{position:absolute;overflow:hidden;background-color:var(--bg);background-image:var(--tex);box-shadow:var(--shadow);z-index:12;
   transition:left .8s var(--ease),top .8s var(--ease),width .8s var(--ease),height .8s var(--ease),border-radius .8s var(--ease),background-color .4s}
-.sheet{position:absolute;left:0;top:0;width:100vw;height:100vh;transform-origin:0 0;transition:transform .8s var(--ease);font-size:min(1.1111vw,1.7778vh)}
+.sheet{position:absolute;left:0;top:0;width:100vw;height:100vh;transform-origin:0 0;transition:transform .8s var(--ease);font-size:var(--fs)}
 .hit{position:absolute;inset:0;z-index:40;width:100%;height:100%}
 .f-full{left:0;top:0;width:100vw;height:100vh;border-radius:0;z-index:10;box-shadow:none}
 /* peeking panels read as light cards against the gradient */
@@ -75,7 +79,7 @@ p{margin:0}
 .edge:hover{color:var(--ink)}
 .edge-l{left:6rem;top:50%;translate:0 -50%}.edge-l:hover{transform:translateX(-4px)}
 .edge-r{right:6rem;top:50%;translate:0 -50%}.edge-r:hover{transform:translateX(4px)}
-.edge-b{left:50%;bottom:9.375rem;translate:-50% 0}.edge-b:hover{transform:translateY(4px)}
+.edge-b{left:50%;bottom:16.67vh;translate:-50% 0}.edge-b:hover{transform:translateY(4px)}
 .edge-b .arrow{animation:nudge 2.4s ease-in-out infinite}
 
 .pill{display:inline-flex;align-items:center;gap:0.375rem;padding:0.5rem 1rem;border-radius:999px;font-family:var(--font-body);font-size:0.875rem;font-weight:400;color:var(--ink);background:var(--surface);box-shadow:0 0 0 1px var(--line);transition:background .2s ease,box-shadow .2s ease;line-height:1.5}
@@ -101,14 +105,14 @@ p{margin:0}
 .wordmark b{font-weight:800}
 /* logo + "Portfolio in progress" label; the label stacks under the logo in the narrow side menu */
 .brandline{display:inline-flex;align-items:center;gap:0.75rem;flex-wrap:wrap}
-.wip{display:inline-flex;align-items:center;gap:0.375rem;padding:0.1875rem 0.5rem;border-radius:999px;font-size:0.6875rem;font-weight:500;letter-spacing:.02em;line-height:1.4;white-space:nowrap;color:var(--muted);background:var(--surface);border:1px solid var(--card-bd)}
+.wip{display:inline-flex;align-items:center;gap:0.375rem;padding:0.1875rem 0.5rem;border-radius:999px;font-size:max(0.6875rem,10px);font-weight:500;letter-spacing:.02em;line-height:1.4;white-space:nowrap;color:var(--muted);background:var(--surface);border:1px solid var(--card-bd)}
 .wip i{width:0.375rem;height:0.375rem;border-radius:50%;background:#E9A23B;box-shadow:0 0 0 0.1875rem rgba(233,162,59,.18)}
 .ab-brand.brandline{flex-direction:column;align-items:flex-start;gap:0.5rem}
 .wordmark span{font-weight:400;color:var(--muted)}
 .hero{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:0 12rem}
 .hero-text{display:flex;flex-direction:column;align-items:center;text-align:center;max-width:38rem;margin-top:1rem}
 /* the lanyard sits at 44% of the image width, so nudge it right to hang from the exact centre */
-.badge{display:block;aspect-ratio:800/975;position:relative;order:-1;flex:none;height:26rem;width:auto;translate:6% 0;transform-origin:44% 0;filter:drop-shadow(0 1.25rem 1.75rem rgba(32,31,28,.14));animation:sway 7s ease-in-out infinite;pointer-events:none;user-select:none}
+.badge{display:block;aspect-ratio:800/975;position:relative;order:-1;flex:none;height:min(26rem,46.2vh);width:auto;translate:6% 0;transform-origin:44% 0;filter:drop-shadow(0 1.25rem 1.75rem rgba(32,31,28,.14));animation:sway 7s ease-in-out infinite;pointer-events:none;user-select:none}
 .badge img{display:block;width:100%;height:100%}
 /* "6+ years" stamp, pressed onto the bottom-right corner of the ID card */
 .stamp{position:absolute;left:59.38%;top:83.88%;width:22.23%;height:auto;rotate:-12deg;filter:drop-shadow(0 0.25rem 0.5rem rgba(91,60,160,.18))}
@@ -141,7 +145,7 @@ h3{font-size:1.5rem;font-weight:500;letter-spacing:-.01em;line-height:1.2}
 
 /* ---------- about (reference layout: page menu, section cards, contents rail) ---------- */
 .doc-page .ab-scroll{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:none}.doc-page .ab-scroll::-webkit-scrollbar{display:none}
-.ab-col{width:57.3125rem;margin-left:16.375rem;padding:8.4375rem 0 8rem;display:flex;flex-direction:column;gap:4rem}
+.ab-col{width:57.3125rem;margin-left:calc(var(--ox) + 16.375rem);padding:8.4375rem 0 8rem;display:flex;flex-direction:column;gap:4rem}
 .ab-card{position:relative;display:flex;flex-direction:column;gap:1.75rem;padding:1.75rem;border-radius:0.75rem;background:var(--surface);border:1px solid var(--card-bd);box-shadow:var(--card-sh)}
 .ab-card+.ab-card::before{content:'';position:absolute;left:0;right:0;top:-2rem;border-top:1px dashed var(--inset-bd)}
 .ab-head{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem}
@@ -197,13 +201,13 @@ h3{font-size:1.5rem;font-weight:500;letter-spacing:-.01em;line-height:1.2}
 .git-value:hover{text-decoration:underline}
 .git-copy{flex:none;font:inherit;font-size:0.75rem;padding:0.25rem 0.625rem;border-radius:999px;border:1px solid var(--card-bd);background:var(--inset-bg);color:var(--ink);cursor:pointer}
 .git-copy:hover{background:var(--surface)}
-.ab-brand{position:absolute;left:1.75rem;top:2.75rem}
-.ab-nav{position:absolute;left:1rem;top:16.5rem;width:12.375rem;display:flex;flex-direction:column;gap:0.5rem}
+.ab-brand{position:absolute;left:calc(var(--ox) + 1.75rem);top:2.75rem}
+.ab-nav{position:absolute;left:calc(var(--ox) + 1rem);top:16.5rem;width:12.375rem;display:flex;flex-direction:column;gap:0.5rem}
 .ab-nav-link{display:block;padding:0.5rem 0.75rem;border-radius:0.5rem;font-size:1rem;line-height:1.6;color:var(--ink-2);border:1px solid transparent;transition:color .2s,background .2s}
 .ab-nav-link:hover{color:var(--ink)}
 .ab-nav-link.sub{padding-left:1.875rem;font-size:0.875rem;line-height:1.5}
 .ab-nav-link.on{font-weight:600;color:var(--ink);background:var(--surface);border-color:var(--card-bd);box-shadow:var(--card-sh)}
-.ab-rail{position:absolute;left:76.625rem;top:8.4375rem;width:12.375rem;display:flex;flex-direction:column;gap:1.25rem}
+.ab-rail{position:absolute;left:calc(var(--ox) + 76.625rem);top:8.4375rem;width:12.375rem;display:flex;flex-direction:column;gap:1.25rem}
 .ab-rail-head{font-size:0.75rem;font-weight:500;letter-spacing:.02em;line-height:1.4;color:var(--ink-2)}
 .ab-rail-list{display:flex;flex-direction:column;gap:0.5rem}
 .ab-rail-link{display:block;text-align:left;padding:0.25rem 0.75rem;border-radius:0.5rem;font-size:0.875rem;line-height:1.5;color:var(--ink-2);border:1px solid transparent;transition:color .2s,background .25s,box-shadow .25s}
@@ -226,7 +230,7 @@ h3{font-size:1.5rem;font-weight:500;letter-spacing:-.01em;line-height:1.2}
 /* case studies: a sideways carousel, one card per scroll */
 .cl-stage{position:absolute;inset:0;overflow:hidden}
 .cl-track{position:absolute;inset:0;transform:translateX(calc(var(--i) * -69.625rem));transition:transform .7s var(--ease)}
-.cl-slide{position:absolute;top:8.4375rem;bottom:8.4375rem;left:calc(16.375rem + var(--n) * 69.625rem);width:57.3125rem;transition:opacity .5s ease}
+.cl-slide{position:absolute;top:8.4375rem;bottom:8.4375rem;left:calc(var(--ox) + 16.375rem + var(--n) * 69.625rem);width:57.3125rem;transition:opacity .5s ease}
 .cl-slide.past{opacity:0;pointer-events:none}
 .cl-card{height:100%;display:flex;flex-direction:column;gap:3rem;padding:1.75rem;border-radius:0.75rem;background:var(--surface);border:1px solid var(--card-bd);box-shadow:var(--card-sh);overflow:hidden}
 .cl-slide:not(.cur) .cl-card{cursor:pointer}
@@ -294,7 +298,7 @@ h3{font-size:1.5rem;font-weight:500;letter-spacing:-.01em;line-height:1.2}
 .next .arrow{font-size:1.5rem;color:var(--muted)}
 
 /* ---------- theme toggle + tokens ---------- */
-.toggle{position:fixed;right:2.5rem;top:2.25rem;z-index:90;display:flex;align-items:center;gap:0.25rem;padding:0.3125rem;border-radius:999px;background:var(--surface);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 0 0 1px var(--line),0 0.5rem 1.5rem rgba(32,31,28,.06);font-size:min(1.1111vw,1.7778vh)}
+.toggle{position:fixed;right:2.5rem;top:2.25rem;z-index:90;display:flex;align-items:center;gap:0.25rem;padding:0.3125rem;border-radius:999px;background:var(--surface);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 0 0 1px var(--line),0 0.5rem 1.5rem rgba(32,31,28,.06);font-size:var(--fs)}
 .toggle button{width:2.375rem;height:2.375rem;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--muted);transition:background .2s,color .2s}
 .toggle button:hover{color:var(--ink)}
 .toggle button.on{background:var(--sel);color:var(--ink)}
@@ -304,7 +308,7 @@ h3{font-size:1.5rem;font-weight:500;letter-spacing:-.01em;line-height:1.2}
 .toggle-cta:hover{opacity:.86}
 .toggle-cta:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .toggle-cta svg{width:1rem;height:1rem}
-.tokens{position:fixed;right:2.5rem;top:6.25rem;z-index:90;width:18.75rem;font-size:min(1.1111vw,1.7778vh);background:#201F1C;color:#F4F3F0;border-radius:1rem;padding:1rem;font-family:var(--font-mono);box-shadow:0 1rem 2.5rem rgba(0,0,0,.2);transform:translateY(-12px);opacity:0;pointer-events:none;transition:.3s}
+.tokens{position:fixed;right:2.5rem;top:6.25rem;z-index:90;width:18.75rem;font-size:var(--fs);background:#201F1C;color:#F4F3F0;border-radius:1rem;padding:1rem;font-family:var(--font-mono);box-shadow:0 1rem 2.5rem rgba(0,0,0,.2);transform:translateY(-12px);opacity:0;pointer-events:none;transition:.3s}
 .tokens.open{transform:none;opacity:1;pointer-events:auto}
 .tokens-head{display:flex;justify-content:space-between;font-weight:500;color:#BBAEE6}
 .tokens-head button{font-size:1.375rem;line-height:1}
@@ -320,49 +324,104 @@ h3{font-size:1.5rem;font-weight:500;letter-spacing:-.01em;line-height:1.2}
   .edge-b .arrow,.badge{animation:none}
 }
 
-/* ---------- small screens: one page at a time, simple bottom nav ---------- */
-@media (max-width:820px){
-  .git-panel{min-width:0;width:min(21rem,calc(100vw - 4rem))}
-  .wk-projects{grid-template-columns:1fr}
-  :root{font-size:14px}
-  body{overflow:auto}
+/* ---------- compact layout: phones (either way up), tablets and very short windows ----------
+   One page at a time at a fixed 16px base, with a bottom tab bar on the inner pages. */
+@media (max-width:1100px),(max-height:590px){
+  :root{--fs:16px;--ox:0px;--bar:4.5rem;--tabs:3.75rem}
   .frame:not(.f-full){display:none}
-  .f-full{position:fixed}
-  .sheet{font-size:14px}
-  .cs-inner{width:100%;padding-left:20px;padding-right:20px}
-  .cs-hero h1,.display{font-size:40px}
-  .cards3,.cards2,.cards4,.two,.two.wide,.meta{grid-template-columns:1fr}
-  .hero{padding:0 24px}
-  .hero-text{margin-top:16px}
-  .badge{height:300px}
-  .display{margin-top:20px}
-  .tagline{max-width:30ch}
-  .home .brand{left:20px;top:22px}
-  .brandline{flex-direction:column;align-items:flex-start;gap:0.5rem}
-  .edge{position:fixed;top:auto;bottom:24px;translate:none}
-  .edge-l{left:20px}.edge-r{right:20px}.edge-b{bottom:64px;left:50%;translate:-50% 0}
-  .cs-bar{padding-right:0;padding-top:4.75rem;flex-wrap:wrap}
-  .cs-head h2{font-size:30px}
-  .ab-col{width:100%;margin:0;padding:84px 16px 64px;gap:48px}
-  .ab-card{padding:20px;gap:20px}
-  .ab-card+.ab-card::before{top:-24px}
-  /* narrow screens: the logo (which links home) replaces the side menu and the "Home" back link */
-  .ab-nav,.ab-rail,.ab-back{display:none}
-  .ab-brand{left:20px;top:22px;z-index:5}
-  .ab-services{grid-template-columns:1fr}
-  .ab-certs{grid-template-columns:repeat(2,minmax(0,1fr));gap:0.75rem}
-  .ab-display{font-size:40px}.ab-title{font-size:30px}
-  .ab-head{flex-wrap:wrap}
-  .ab-buttons{gap:12px}
-  .cl-stage{overflow-y:auto}
-  .cl-track{position:static;transform:none;padding:84px 16px 64px;display:flex;flex-direction:column;gap:72px}
-  .cl-slide{position:relative;top:auto;bottom:auto;left:auto;width:100%}
-  .cl-slide.past,.cl-slide:not(.cur) .cl-open{opacity:1;pointer-events:auto}
-  .cl-card{height:auto;gap:20px;padding:20px}
-  .cl-media{flex:none;height:220px}
-  .cs-sub{margin-left:0}
+  /* dvh follows the mobile browser's collapsing toolbar, so the bottom links stay visible */
+  .f-full,.sheet,.case-sheet{height:100vh;height:100dvh}
+  .tokens,.toggle .tokens-only{display:none}
   .toggle{right:12px;top:12px}
   .toggle button{width:2.25rem;height:2.25rem}
-  .toggle .tokens-only{display:none}
   .toggle-cta{height:2.25rem;padding:0 0.875rem 0 0.75rem}
+  .brandline{flex-direction:column;align-items:flex-start;gap:0.375rem}
+
+  /* home: the hero fills the screen, the three links sit in a row under it, and it scrolls if it has to */
+  .home{display:grid;grid-template-columns:1fr auto 1fr;grid-template-rows:1fr auto;overflow:hidden auto}
+  .home .brand{left:20px;top:16px}
+  .hero{position:relative;inset:auto;grid-column:1/-1;padding:0 24px 24px}
+  .hero-text{margin-top:16px}
+  .badge{height:clamp(240px,40vh,460px)}
+  .display,.cs-hero h1,.ab-display{font-size:2.5rem}
+  .display{margin-top:12px}
+  .tagline{max-width:32ch}
+  .edge,.edge-l,.edge-r,.edge-b{position:relative;inset:auto;translate:none;grid-row:2;padding:14px 0 20px;color:var(--ink-2)}
+  .edge-l{grid-column:1;justify-self:start;margin-left:20px}
+  .edge-b{grid-column:2}
+  .edge-r{grid-column:3;justify-self:end;margin-right:20px}
+
+  /* inner pages: content scrolls between the top bar and the tab bar, never under them */
+  .doc-page .ab-scroll,.cl-stage{inset:var(--bar) 0 var(--tabs);overflow:hidden auto;overscroll-behavior:contain;
+    -webkit-mask-image:linear-gradient(transparent,#000 12px);mask-image:linear-gradient(transparent,#000 12px)}
+  .ab-rail{display:none}
+  .ab-brand{left:20px;top:16px;z-index:5}
+  .ab-nav{left:0;right:0;top:auto;bottom:0;width:auto;height:var(--tabs);flex-direction:row;align-items:center;justify-content:center;gap:0.25rem;padding:0 8px;background:var(--card);border-top:1px solid var(--line);z-index:6}
+  .ab-nav-link{padding:0.5rem 0.75rem;font-size:0.875rem;white-space:nowrap}
+  .ab-nav-link.sub{display:none}
+  .ab-nav-link.on{background:var(--sel);box-shadow:none}
+  .ab-col{width:auto;max-width:50rem;margin:0 auto;padding:16px 16px 40px;gap:40px}
+  .ab-card{padding:20px;gap:20px}
+  .ab-card+.ab-card::before{top:-20px}
+  .ab-title,.cs-head h2{font-size:1.875rem}
+  .ab-head{flex-wrap:wrap}
+  .ab-buttons{gap:12px}
+  .ab-services,.wk-projects{grid-template-columns:minmax(0,1fr)}
+  .ab-certs{grid-template-columns:repeat(2,minmax(0,1fr));gap:0.75rem}
+  .ab-quote{padding:20px}
+  .git-panel{min-width:0;width:min(21rem,calc(100vw - 72px));background:var(--card)}
+  .git-row{flex-wrap:wrap;gap:0.25rem 0.75rem}
+  .git-label{width:100%}
+
+  /* case studies: the carousel becomes a plain vertical list */
+  .cl-track{position:static;transform:none;max-width:50rem;margin:0 auto;padding:16px 16px 40px;display:flex;flex-direction:column;gap:40px}
+  .cl-slide{position:static;width:100%}
+  .cl-slide.past,.cl-slide:not(.cur) .cl-open{opacity:1;pointer-events:auto}
+  .cl-slide:not(.cur) .cl-card{cursor:auto}
+  .cl-card{height:auto;gap:20px;padding:20px}
+  .cl-media{flex:none;height:auto;aspect-ratio:16/10}
+  .cl-open{position:static;display:block;width:max-content;margin:16px auto 0;translate:none}
+
+  /* case study: logo and back link stay pinned beside the toggle, section links scroll sideways */
+  .cs-inner{padding:0 20px 64px;gap:56px}
+  .cs-bar{display:contents}
+  .cs-bar-start{position:sticky;top:0;z-index:5;flex-direction:column;align-items:flex-start;justify-content:center;gap:0.375rem;height:var(--bar);margin:0 -20px;padding:0 20px;
+    background:color-mix(in srgb,var(--bg) 82%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+  .cs-bar .wip{display:none}
+  .anchors{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:-44px -20px 0;padding:2px 20px}
+  .anchors::-webkit-scrollbar{display:none}
+  .anchors .pill{flex:none}
+  .cs-hero{margin-top:-20px}
+  .cs-sec{gap:28px;scroll-margin-top:calc(var(--bar) + 8px)}
+  .cs-sub{margin:-16px 0 0}
+  .meta{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cards3,.cards2,.cards4,.two,.two.wide{grid-template-columns:minmax(0,1fr);gap:24px}
+  .two.rev>:first-child{order:0}
+  .feature{margin-bottom:16px}
+  .sticky,.quote,.learned{padding:24px}
+  .next{padding:28px 24px}
+  .next strong{font-size:1.875rem}
+
+  @media (min-width:640px){
+    .ab-services,.wk-projects,.cards3,.cards4{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .ab-certs{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .cs-inner{max-width:min(56rem,100%)}
+    .cs-bar-start{flex-direction:row;align-items:center;justify-content:flex-start;gap:1.5rem}
+    .cs-bar .wip{display:inline-flex}
+    .meta{grid-template-columns:repeat(var(--cols,4),minmax(0,1fr))}
+    .two:not(.feature):not(.wide){grid-template-columns:repeat(2,minmax(0,1fr))}
+    .display{font-size:3rem}
+  }
+  /* very narrow phones: the resume button keeps only its icon */
+  @media (max-width:350px){
+    .toggle-cta{font-size:0;gap:0;padding:0 0.75rem}
+    .ab-nav{gap:0}.ab-nav-link{padding:0.5rem}
+  }
+  /* phones on their side: badge and text side by side */
+  @media (orientation:landscape) and (max-height:590px){
+    .hero{flex-direction:row;justify-content:center;gap:24px}
+    .badge{height:min(300px,78vh);translate:none}
+    .hero-text{align-items:flex-start;text-align:left;margin-top:72px}
+    .pick{margin-top:12px}
+  }
 }
