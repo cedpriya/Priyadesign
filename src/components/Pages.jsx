@@ -4,6 +4,7 @@ import DocLayout, { real } from './DocLayout.jsx'
 import Slot from './Slot.jsx'
 import { profile, projects, caseStudies, experience, certifications, services, fit, testimonials } from '../data/content.js'
 import Wordmark from './Wordmark.jsx'
+import Butterfly from './Butterfly.jsx'
 import GetInTouch from './GetInTouch.jsx'
 
 const Arrow = ({ children }) => <span className="arrow" aria-hidden="true">{children}</span>
@@ -42,6 +43,7 @@ export function Home({ navigate }) {
             <text x="60" y="64" className="stamp-num" textAnchor="middle">6+</text>
             <text x="60" y="80" className="stamp-unit" textAnchor="middle">YEARS</text>
           </svg>
+          <Butterfly />
         </div>
       </div>
 
