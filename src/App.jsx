@@ -4,7 +4,6 @@ import { real } from './components/DocLayout.jsx'
 import { Home, Works, CaseList, About, CaseStudy } from './components/Pages.jsx'
 import ThemeToggle from './components/ThemeToggle.jsx'
 import TabBar from './components/TabBar.jsx'
-import TokensLog from './components/TokensLog.jsx'
 import { caseStudies, profile } from './data/content.js'
 
 // Where each page sits for each view. "full" fills the screen; the others are
@@ -47,7 +46,6 @@ export default function App() {
     if (saved === 'light' || saved === 'dark') return saved
     return matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
   })
-  const [tokensOpen, setTokensOpen] = useState(false)
   const caseRef = useRef(null)
 
   useEffect(() => {
@@ -96,8 +94,7 @@ export default function App() {
       </main>
 
       <TabBar view={view} navigate={navigate} />
-      <ThemeToggle theme={theme} setTheme={setTheme} tokensOpen={tokensOpen} toggleTokens={() => setTokensOpen((o) => !o)} />
-      <TokensLog open={tokensOpen} theme={theme} onClose={() => setTokensOpen(false)} />
+      <ThemeToggle theme={theme} setTheme={setTheme} />
     </div>
   )
 }
