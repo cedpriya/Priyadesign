@@ -103,10 +103,7 @@ p{margin:0}
 /* "Priya Design" wordmark used as the logo in the page corner */
 .wordmark{text-decoration:none;display:inline-flex;align-items:baseline;gap:.28em;font-family:var(--font-head);font-size:1.25rem;line-height:1;letter-spacing:-.035em;color:var(--ink);white-space:nowrap}
 .wordmark b{font-weight:800}
-/* logo + "Portfolio in progress" label; the label stacks under the logo in the narrow side menu */
 .brandline{display:inline-flex;align-items:center;gap:0.75rem;flex-wrap:wrap}
-.wip{display:inline-flex;align-items:center;gap:0.375rem;padding:0.1875rem 0.5rem;border-radius:999px;font-size:max(0.6875rem,10px);font-weight:500;letter-spacing:.02em;line-height:1.4;white-space:nowrap;color:var(--muted);background:var(--surface);border:1px solid var(--card-bd)}
-.wip i{width:0.375rem;height:0.375rem;border-radius:50%;background:#E9A23B;box-shadow:0 0 0 0.1875rem rgba(233,162,59,.18)}
 .ab-brand.brandline{flex-direction:column;align-items:flex-start;gap:0.5rem}
 .wordmark span{font-weight:400;color:var(--muted)}
 .hero{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:0 12rem}
@@ -339,7 +336,7 @@ h3{font-size:1.5rem;font-weight:500;letter-spacing:-.01em;line-height:1.2}
 
   /* home: the hero fills the screen, the three links sit in a row under it, and it scrolls if it has to */
   .home{display:grid;grid-template-columns:1fr auto 1fr;grid-template-rows:1fr auto;overflow:hidden auto}
-  .home .brand{left:20px;top:16px}
+  .home .brand{left:20px;top:25px}
   .hero{position:relative;inset:auto;grid-column:1/-1;padding:0 24px 24px}
   .hero-text{margin-top:16px}
   .badge{height:clamp(240px,40vh,460px)}
@@ -355,7 +352,7 @@ h3{font-size:1.5rem;font-weight:500;letter-spacing:-.01em;line-height:1.2}
   .doc-page .ab-scroll,.cl-stage{inset:var(--bar) 0 var(--tabs);overflow:hidden auto;overscroll-behavior:contain;
     -webkit-mask-image:linear-gradient(transparent,#000 12px);mask-image:linear-gradient(transparent,#000 12px)}
   .ab-rail{display:none}
-  .ab-brand{left:20px;top:16px;z-index:5}
+  .ab-brand{left:20px;top:25px;z-index:5}
   .ab-nav{left:0;right:0;top:auto;bottom:0;width:auto;height:var(--tabs);flex-direction:row;align-items:center;justify-content:center;gap:0.25rem;padding:0 8px;background:var(--card);border-top:1px solid var(--line);z-index:6}
   .ab-nav-link{padding:0.5rem 0.75rem;font-size:0.875rem;white-space:nowrap}
   .ab-nav-link.sub{display:none}
@@ -387,7 +384,6 @@ h3{font-size:1.5rem;font-weight:500;letter-spacing:-.01em;line-height:1.2}
   .cs-bar{display:contents}
   .cs-bar-start{position:sticky;top:0;z-index:5;flex-direction:column;align-items:flex-start;justify-content:center;gap:0.375rem;height:var(--bar);margin:0 -20px;padding:0 20px;
     background:color-mix(in srgb,var(--bg) 82%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
-  .cs-bar .wip{display:none}
   .anchors{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:-44px -20px 0;padding:2px 20px}
   .anchors::-webkit-scrollbar{display:none}
   .anchors .pill{flex:none}
@@ -407,7 +403,6 @@ h3{font-size:1.5rem;font-weight:500;letter-spacing:-.01em;line-height:1.2}
     .ab-certs{grid-template-columns:repeat(3,minmax(0,1fr))}
     .cs-inner{max-width:min(56rem,100%)}
     .cs-bar-start{flex-direction:row;align-items:center;justify-content:flex-start;gap:1.5rem}
-    .cs-bar .wip{display:inline-flex}
     .meta{grid-template-columns:repeat(var(--cols,4),minmax(0,1fr))}
     .two:not(.feature):not(.wide){grid-template-columns:repeat(2,minmax(0,1fr))}
     .display{font-size:3rem}
