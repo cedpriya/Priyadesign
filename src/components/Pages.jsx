@@ -25,7 +25,6 @@ export function Home({ navigate }) {
               i % 2 ? <span key={i} className="nowrap">{part}</span> : part,
             )}
           </p>
-          <p className="pick">Pick a direction.</p>
         </div>
         <div className="badge">
           <img

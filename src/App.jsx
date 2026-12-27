@@ -3,6 +3,7 @@ import { useRoute, parsePath } from './lib/useRoute.js'
 import { real } from './components/DocLayout.jsx'
 import { Home, Works, CaseList, About, CaseStudy } from './components/Pages.jsx'
 import ThemeToggle from './components/ThemeToggle.jsx'
+import TabBar from './components/TabBar.jsx'
 import TokensLog from './components/TokensLog.jsx'
 import { caseStudies, profile } from './data/content.js'
 
@@ -94,6 +95,7 @@ export default function App() {
         </section>
       </main>
 
+      <TabBar view={view} navigate={navigate} />
       <ThemeToggle theme={theme} setTheme={setTheme} tokensOpen={tokensOpen} toggleTokens={() => setTokensOpen((o) => !o)} />
       <TokensLog open={tokensOpen} theme={theme} onClose={() => setTokensOpen(false)} />
     </div>

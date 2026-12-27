@@ -120,7 +120,6 @@ p{margin:0}
 .stamp-unit{font-family:var(--font-body);font-size:8.5px;font-weight:700;letter-spacing:1.6px;fill:#9A55F5}
 .display{margin-top:1.75rem;font-family:var(--font-head);font-weight:400;font-size:3.375rem;line-height:1.04;letter-spacing:-.022em}
 .tagline{text-wrap:balance;margin-top:1.25rem;max-width:36rem;font-size:1.125rem;line-height:1.6;color:var(--muted)}
-.pick{margin-top:1.5rem;font-size:0.875rem;color:var(--muted);opacity:1}
 
 /* ---------- scrolling pages ---------- */
 .scroll{overflow-y:auto;overflow-x:hidden}
@@ -321,10 +320,12 @@ h3{font-size:1.5rem;font-weight:500;letter-spacing:-.01em;line-height:1.2}
   .edge-b .arrow,.badge{animation:none}
 }
 
+.tabbar{display:none}
+
 /* ---------- compact layout: phones (either way up), tablets and very short windows ----------
-   One page at a time at a fixed 16px base, with a bottom tab bar on the inner pages. */
+   One page at a time at a fixed 16px base, with a bottom tab bar on every page. */
 @media (max-width:1100px),(max-height:590px){
-  :root{--fs:16px;--ox:0px;--bar:4.5rem;--tabs:3.75rem}
+  :root{--fs:16px;--ox:0px;--bar:4.5rem;--tabs:4rem}
   .frame:not(.f-full){display:none}
   /* dvh follows the mobile browser's collapsing toolbar, so the bottom links stay visible */
   .f-full,.sheet,.case-sheet{height:100vh;height:100dvh}
@@ -334,29 +335,29 @@ h3{font-size:1.5rem;font-weight:500;letter-spacing:-.01em;line-height:1.2}
   .toggle-cta{height:2.25rem;padding:0 0.875rem 0 0.75rem}
   .brandline{flex-direction:column;align-items:flex-start;gap:0.375rem}
 
-  /* home: the hero fills the screen, the three links sit in a row under it, and it scrolls if it has to */
-  .home{display:grid;grid-template-columns:1fr auto 1fr;grid-template-rows:1fr auto;overflow:hidden auto}
+  /* the menu: one row of tabs, fixed to the bottom of every page */
+  .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:80;height:var(--tabs);display:flex;justify-content:center;gap:0.25rem;padding:6px 8px;background:var(--card);border-top:1px solid var(--line)}
+  .tab{flex:1 1 0;max-width:8rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0.1875rem;border-radius:0.75rem;font-size:0.75rem;line-height:1.3;white-space:nowrap;color:var(--muted);transition:color .2s,background .2s}
+  .tab svg{width:1.375rem;height:1.375rem}
+  .tab.on{font-weight:600;color:var(--ink);background:var(--sel)}
+  .tab:focus-visible{outline-offset:-2px}
+
+  /* home: the hero sits above the tabs and scrolls if it has to */
+  .home{inset:0 0 var(--tabs);overflow:hidden auto}
+  .edge{display:none}
   .home .brand{left:20px;top:25px}
-  .hero{position:relative;inset:auto;grid-column:1/-1;padding:0 24px 24px}
+  .hero{position:relative;inset:auto;min-height:100%;padding:0 24px 24px}
   .hero-text{margin-top:16px}
   .badge{height:clamp(240px,40vh,460px)}
   .display,.cs-hero h1,.ab-display{font-size:2.5rem}
   .display{margin-top:12px}
   .tagline{max-width:32ch}
-  .edge,.edge-l,.edge-r,.edge-b{position:relative;inset:auto;translate:none;grid-row:2;padding:14px 0 20px;color:var(--ink-2)}
-  .edge-l{grid-column:1;justify-self:start;margin-left:20px}
-  .edge-b{grid-column:2}
-  .edge-r{grid-column:3;justify-self:end;margin-right:20px}
 
   /* inner pages: content scrolls between the top bar and the tab bar, never under them */
   .doc-page .ab-scroll,.cl-stage{inset:var(--bar) 0 var(--tabs);overflow:hidden auto;overscroll-behavior:contain;
     -webkit-mask-image:linear-gradient(transparent,#000 12px);mask-image:linear-gradient(transparent,#000 12px)}
-  .ab-rail{display:none}
+  .ab-nav,.ab-rail{display:none}
   .ab-brand{left:20px;top:25px;z-index:5}
-  .ab-nav{left:0;right:0;top:auto;bottom:0;width:auto;height:var(--tabs);flex-direction:row;align-items:center;justify-content:center;gap:0.25rem;padding:0 8px;background:var(--card);border-top:1px solid var(--line);z-index:6}
-  .ab-nav-link{padding:0.5rem 0.75rem;font-size:0.875rem;white-space:nowrap}
-  .ab-nav-link.sub{display:none}
-  .ab-nav-link.on{background:var(--sel);box-shadow:none}
   .ab-col{width:auto;max-width:50rem;margin:0 auto;padding:16px 16px 40px;gap:40px}
   .ab-card{padding:20px;gap:20px}
   .ab-card+.ab-card::before{top:-20px}
@@ -380,7 +381,7 @@ h3{font-size:1.5rem;font-weight:500;letter-spacing:-.01em;line-height:1.2}
   .cl-open{position:static;display:block;width:max-content;margin:16px auto 0;translate:none}
 
   /* case study: logo and back link stay pinned beside the toggle, section links scroll sideways */
-  .cs-inner{padding:0 20px 64px;gap:56px}
+  .cs-inner{padding:0 20px calc(var(--tabs) + 40px);gap:56px}
   .cs-bar{display:contents}
   .cs-bar-start{position:sticky;top:0;z-index:5;flex-direction:column;align-items:flex-start;justify-content:center;gap:0.375rem;height:var(--bar);margin:0 -20px;padding:0 20px;
     background:color-mix(in srgb,var(--bg) 82%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
@@ -410,13 +411,12 @@ h3{font-size:1.5rem;font-weight:500;letter-spacing:-.01em;line-height:1.2}
   /* very narrow phones: the resume button keeps only its icon */
   @media (max-width:350px){
     .toggle-cta{font-size:0;gap:0;padding:0 0.75rem}
-    .ab-nav{gap:0}.ab-nav-link{padding:0.5rem}
+    .tabbar{gap:0;padding:6px 4px}
   }
   /* phones on their side: badge and text side by side */
   @media (orientation:landscape) and (max-height:590px){
     .hero{flex-direction:row;justify-content:center;gap:24px}
     .badge{height:min(300px,78vh);translate:none}
     .hero-text{align-items:flex-start;text-align:left;margin-top:72px}
-    .pick{margin-top:12px}
   }
 }
