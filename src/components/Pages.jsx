@@ -163,9 +163,9 @@ export function About({ navigate }) {
   const quotes = testimonials.filter((t) => real(t.text))
   const sections = [
     ['about', 'About'],
+    ['what-i-do', 'What I do'],
     ['experience', 'Experience'],
     ['certifications', 'Certifications'],
-    ['what-i-do', 'What I do'],
     ...(good.length || poor.length ? [['fit', "Where I'm a strong fit"]] : []),
     ['contact', 'Get in touch'],
   ]
@@ -185,6 +185,15 @@ export function About({ navigate }) {
           </div>
           {quotes[0] && <Quote t={quotes[0]} />}
           {profile.bio.map((p, i) => <p key={p} className={i === 0 ? 'ab-lead' : 'ab-text'}>{p}</p>)}
+        </section>
+
+        <section id="what-i-do" className="ab-card">
+          <h2 className="ab-title">What I do</h2>
+          <div className="ab-services">
+            {services.map((s) => (
+              <div className="ab-inset" key={s.title}><h3>{s.title}</h3><p>{s.body}</p></div>
+            ))}
+          </div>
         </section>
 
         <section id="experience" className="ab-card">
@@ -218,15 +227,6 @@ export function About({ navigate }) {
                   {c.note && <em>{c.note}</em>}
                 </span>
               </a>
-            ))}
-          </div>
-        </section>
-
-        <section id="what-i-do" className="ab-card">
-          <h2 className="ab-title">What I do</h2>
-          <div className="ab-services">
-            {services.map((s) => (
-              <div className="ab-inset" key={s.title}><h3>{s.title}</h3><p>{s.body}</p></div>
             ))}
           </div>
         </section>
