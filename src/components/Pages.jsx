@@ -122,7 +122,12 @@ export function CaseList({ navigate }) {
           {studies.map((c, n) => (
             <article key={c.slug} className={`cl-slide ${n < i ? 'past' : ''} ${n === i ? 'cur' : ''}`} style={{ '--n': n }}>
               <div className="cl-card" onClick={n !== i ? () => go(n) : undefined}>
-                <div className="cl-head"><h2>{c.title}</h2><p>{c.summary}</p></div>
+                <div className="cl-head">
+                  <ul className="wk-tags">{c.tags.map((t) => <li key={t}>{t}</li>)}</ul>
+                  {/* this link stretches over the whole card; keyboard users get the button below instead */}
+                  <h2><Link className="cl-link" to={`/case-studies/${c.slug}`} navigate={navigate} tabIndex={-1}>{c.title}</Link></h2>
+                  <p>{c.summary}</p>
+                </div>
                 {c.hero ? <img className="cl-media" src={c.hero.src} alt={c.hero.alt} loading="lazy" decoding="async" /> : <div className="cl-media cl-blank" />}
               </div>
               <Link className="ab-btn cl-open" to={`/case-studies/${c.slug}`} navigate={navigate}>Open case study</Link>
