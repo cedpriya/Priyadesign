@@ -87,10 +87,20 @@ export const testimonials = [
   { text: '[A testimonial from a client about the outcome.]', by: '[Name, Role]' },
 ]
 
-// Project cards on the Works page; each opens its Notion write-up
+// Tabs on the Works page, in order. A category with no projects shows a "coming soon" note.
+export const projectCategories = [
+  { id: 'logistics', title: 'Logistics' },
+  { id: 'automotive', title: 'Automotive' },
+  { id: 'healthcare', title: 'Healthcare' },
+  { id: 'ecommerce', title: 'E-commerce' },
+  { id: 'concepts', title: 'Concept Projects' },
+]
+
+// Project cards on the Works page, filed under a category id above; each opens its Notion write-up
 export const projects = [
   {
     id: 'fleet',
+    category: 'logistics',
     title: 'Fleet Management System',
     tags: ['Logistics', 'Data visualisation'],
     body: 'Maintenance and fleet-operations tool for logistics teams, with a fleet control dashboard and maintenance ticketing.',
@@ -99,6 +109,7 @@ export const projects = [
   },
   {
     id: 'battery',
+    category: 'automotive',
     title: 'Battery power mode in vehicle',
     tags: ['Automotive', 'Mobile app'],
     body: 'A power-saving mode for an electric-vehicle companion app, across low, saving and charged states, designed with driving safety in mind.',
@@ -107,6 +118,7 @@ export const projects = [
   },
   {
     id: 'byb',
+    category: 'concepts',
     title: 'BYB Service App',
     tags: ['Marketplace', 'Website'],
     body: 'Service-provider marketplace connecting businesses such as hospitals with vendors. Research, flows, visual language and prototypes tested with users.',
@@ -115,7 +127,8 @@ export const projects = [
   },
   {
     id: 'dashboard',
-    title: 'Dashboard Design',
+    category: 'logistics',
+    title: 'Logistics Tracking Dashboard',
     tags: ['Logistics', 'Data visualisation'],
     body: 'Shipment-tracking dashboard: research and flows, visual language, and prototypes validated through online usability testing.',
     img: '/media/works/dashboard.jpg',
@@ -123,6 +136,7 @@ export const projects = [
   },
   {
     id: 'website',
+    category: 'concepts',
     title: 'Website Designing',
     tags: ['Websites', 'Landing pages'],
     body: 'Company websites that convey each business’s services and vision, including CedCommerce, a SaaS product site and CJ Darcl.',
@@ -131,6 +145,7 @@ export const projects = [
   },
   {
     id: 'ecommerce',
+    category: 'ecommerce',
     title: 'E-commerce App',
     tags: ['E-commerce', 'Mobile app'],
     body: 'Shopping app for a health brand: browsing, cart and checkout, plus a profile with progress tracking and daily insights.',
