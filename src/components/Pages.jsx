@@ -2,7 +2,7 @@ import { useRef, useState } from 'react'
 import Link from './Link.jsx'
 import DocLayout, { real } from './DocLayout.jsx'
 import Slot from './Slot.jsx'
-import { profile, projects, projectCategories, caseStudies, experience, certifications, services, fit, testimonials } from '../data/content.js'
+import { profile, projects, caseStudies, experience, certifications, services, fit, testimonials } from '../data/content.js'
 import Wordmark from './Wordmark.jsx'
 import Butterfly from './Butterfly.jsx'
 import GetInTouch from './GetInTouch.jsx'
@@ -69,29 +69,11 @@ const ProjectCard = ({ p }) => (
 )
 
 export function Works({ navigate }) {
-  const [cat, setCat] = useState(projectCategories[0].id)
-  const list = projects.filter((p) => p.category === cat)
-  const select = (id, tab) => {
-    setCat(id)
-    // on phones the tab row scrolls sideways, so bring the chosen tab fully into view
-    const row = tab.parentElement
-    row.scrollTo({ left: tab.offsetLeft - (row.clientWidth - tab.offsetWidth) / 2, behavior: 'smooth' })
-  }
-  const onTabKey = (e) => {
-    const n = projectCategories.length
-    const i = projectCategories.findIndex((c) => c.id === cat)
-    const to = { ArrowRight: (i + 1) % n, ArrowLeft: (i - 1 + n) % n, Home: 0, End: n - 1 }[e.key]
-    if (to === undefined) return
-    e.preventDefault()
-    e.stopPropagation() // the arrow keys also move between pages
-    const tab = e.currentTarget.children[to]
-    tab.focus({ preventScroll: true })
-    select(projectCategories[to].id, tab)
-  }
+  const sections = [['works-intro', 'Works'], ['projects', 'Concept Projects']]
   return (
-    <DocLayout page="works" navigate={navigate}>
+    <DocLayout page="works" sections={sections} navigate={navigate}>
       <article className="ab-col">
-        <section className="ab-card">
+        <section id="works-intro" className="ab-card">
           <h1 className="ab-display">Works</h1>
           <p className="ab-lead">Selected projects across logistics, automotive, e-commerce and the web.</p>
           <div className="ab-buttons">
@@ -99,14 +81,10 @@ export function Works({ navigate }) {
             <a className="ab-btn" href={profile.resume} download="Priya_Singh_Resume.pdf">Download resume</a>
           </div>
         </section>
-        <section className="wk-browse" aria-label="Projects by category">
-          <div className="wk-tabs" role="tablist" aria-label="Project categories" onKeyDown={onTabKey}>
-            {projectCategories.map((c) => (
-              <button key={c.id} id={`wk-tab-${c.id}`} type="button" role="tab" className={`wk-tab ${c.id === cat ? 'on' : ''}`} aria-selected={c.id === cat} aria-controls="wk-panel" tabIndex={c.id === cat ? 0 : -1} onClick={(e) => select(c.id, e.currentTarget)}>{c.title}</button>
-            ))}
-          </div>
-          <div id="wk-panel" key={cat} className="wk-projects" role="tabpanel" aria-labelledby={`wk-tab-${cat}`}>
-            {list.length > 0 ? list.map((p) => <ProjectCard key={p.id} p={p} />) : <p className="wk-soon">New project coming soon.</p>}
+        <section id="projects" className="ab-card">
+          <h2 className="ab-title">Concept Projects</h2>
+          <div className="wk-projects">
+            {projects.map((p) => <ProjectCard key={p.id} p={p} />)}
           </div>
         </section>
       </article>
