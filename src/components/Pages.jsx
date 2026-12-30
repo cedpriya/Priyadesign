@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Link from './Link.jsx'
 import DocLayout, { real } from './DocLayout.jsx'
 import Slot from './Slot.jsx'
@@ -56,6 +56,39 @@ export function Home({ navigate }) {
 }
 
 /* ---------- WORKS ---------- */
+// Plays silently while on screen, unless the visitor paused it or prefers reduced motion.
+function ProjectVideo({ p }) {
+  const ref = useRef(null)
+  useEffect(() => {
+    const v = ref.current
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    let seen = false
+    let ours = false
+    const io = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting && (!seen || ours)) { seen = true; ours = false; v.play().catch(() => {}) }
+      else if (!e.isIntersecting && !v.paused) { ours = true; v.pause() }
+    }, { threshold: 0.4 })
+    io.observe(v)
+    return () => io.disconnect()
+  }, [])
+  return (
+    <video ref={ref} src={p.video} poster={p.img} aria-label={p.videoLabel} width="1440" height="900"
+      controls muted loop playsInline preload="none" onKeyDown={(e) => { if (e.key.startsWith('Arrow')) e.stopPropagation() }} />
+  )
+}
+
+const VideoCard = ({ p }) => (
+  <article className="wk-project wk-video">
+    <ProjectVideo p={p} />
+    <div className="wk-project-body">
+      <ul className="wk-tags">{p.tags.map((t) => <li key={t}>{t}</li>)}</ul>
+      <h3>{p.title}</h3>
+      <p>{p.body}</p>
+      <a className="wk-open" href={p.href} target="_blank" rel="noopener noreferrer">Try the prototype <span aria-hidden="true">↗</span><span className="sr-only"> (opens in a new tab)</span></a>
+    </div>
+  </article>
+)
+
 const ProjectCard = ({ p }) => (
   <a className="wk-project" href={p.href} target="_blank" rel="noopener noreferrer">
     <img src={p.img} alt="" loading="lazy" />
@@ -84,7 +117,7 @@ export function Works({ navigate }) {
         <section id="projects" className="ab-card">
           <h2 className="ab-title">Concept Projects</h2>
           <div className="wk-projects">
-            {projects.map((p) => <ProjectCard key={p.id} p={p} />)}
+            {projects.map((p) => p.video ? <VideoCard key={p.id} p={p} /> : <ProjectCard key={p.id} p={p} />)}
           </div>
         </section>
       </article>

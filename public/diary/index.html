@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <base href="/diary/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>My 2027 diary</title>
+    <meta name="description" content="A scrapbook diary for 2027. Open a door each month, keep one proud moment and one photo each week." />
+    <meta name="theme-color" content="#f3e9e2" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="2027 diary" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" type="image/png" href="icons/icon-192.png" />
+    <link rel="apple-touch-icon" href="icons/icon-180.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" crossorigin href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Alfa+Slab+One&family=Patrick+Hand&family=Special+Elite&family=Yellowtail&display=swap" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main id="desk">
+      <h1 class="sr">My 2027 diary</h1>
+      <div id="book">
+        <div class="slot left"></div>
+        <div class="slot right"></div>
+      </div>
+    </main>
+    <nav id="bar" aria-label="Diary">
+      <button data-act="prev" aria-label="Previous page">‹</button>
+      <button data-act="go" data-to="calendar">Calendar</button>
+      <button data-act="week">This week</button>
+      <button data-act="go" data-to="goals">Goals</button>
+      <button data-act="next" aria-label="Next page">›</button>
+    </nav>
+    <dialog id="sheet" aria-labelledby="sheet-title"></dialog>
+    <div id="toast" role="status" aria-live="polite"></div>
+    <div id="print"></div>
+    <noscript>This diary needs JavaScript to open.</noscript>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

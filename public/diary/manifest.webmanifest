@@ -1,0 +1,17 @@
+{
+  "id": "./",
+  "name": "My 2027 diary",
+  "short_name": "2027 diary",
+  "description": "Open a door each month. Keep one proud moment and one photo each week.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f3e9e2",
+  "theme_color": "#f3e9e2",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

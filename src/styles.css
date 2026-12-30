@@ -241,6 +241,10 @@ h3{font-size:1.5rem;font-weight:500;letter-spacing:-.01em;line-height:1.2}
 .wk-project{display:flex;flex-direction:column;border-radius:0.5rem;overflow:hidden;background:var(--card);border:1px solid var(--inset-bd);color:var(--ink);text-decoration:none;transition:transform .2s,box-shadow .2s}
 .wk-project:hover{transform:translateY(-2px);box-shadow:var(--card-sh)}
 .wk-project img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:left top;background:var(--inset-bg);border-bottom:1px solid var(--inset-bd)}
+.wk-video{grid-column:1/-1}
+.wk-video:hover{transform:none;box-shadow:none}
+.wk-video video{display:block;width:100%;height:auto;aspect-ratio:16/10;background:var(--inset-bg);border-bottom:1px solid var(--inset-bd)}
+.wk-video .wk-open{align-self:flex-start;color:inherit;text-decoration:underline;text-underline-offset:3px}
 .wk-project-body{display:flex;flex-direction:column;gap:0.5rem;padding:1rem 1.25rem 1.25rem;flex:1}
 .wk-tags{display:flex;flex-wrap:wrap;gap:0.375rem;margin:0;padding:0;list-style:none}
 .wk-tags li{font-size:0.75rem;font-weight:500;letter-spacing:.02em;line-height:1.4;padding:0.125rem 0.5rem;border-radius:999px;background:var(--inset-bg);color:var(--muted)}

@@ -87,8 +87,19 @@ export const testimonials = [
   { text: '[A testimonial from a client about the outcome.]', by: '[Name, Role]' },
 ]
 
-// Project cards on the Works page; each opens its Notion write-up
+// Project cards on the Works page; each opens its Notion write-up.
+// A card with a `video` is full width, plays the recording and links to the live prototype.
 export const projects = [
+  {
+    id: 'diary',
+    title: '2027 Digital Diary',
+    tags: ['Mobile app', 'Journaling', 'Working prototype'],
+    body: 'A scrapbook diary that works like a year-long advent calendar. Each month opens a door to its goals and picture, each week keeps one proud moment and a photo, and vision boards can be printed.',
+    img: '/media/works/diary.jpg',
+    video: '/media/works/diary.mp4',
+    videoLabel: 'Silent screen recording of the diary: pages turn, a goal is ticked, the March door opens, a week is written with a photo and turned into a picture to share.',
+    href: '/diary/',
+  },
   {
     id: 'fleet',
     title: 'Fleet Management System',
