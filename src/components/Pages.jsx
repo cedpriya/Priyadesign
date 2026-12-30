@@ -351,7 +351,7 @@ export function CaseStudy({ study, navigate, nextStudy }) {
             {study.links.map((l, i) => <a key={l.href} className={`pill c${i % 3}`} href={l.href} target="_blank" rel="noopener noreferrer">{l.label} <Arrow>↗</Arrow></a>)}
           </div>
         )}
-        {study.hero?.video ? <figure className="shot"><ProjectVideo key={study.slug} p={{ ...study.hero, img: study.hero.src }} /></figure> : <Shot img={study.hero} label="Hero image: drop your best mockup here" ratio="16 / 9" tone="purple" />}
+        {study.hero?.video ? <figure className="shot"><ProjectVideo key={study.slug} p={{ ...study.hero, img: study.hero.src }} />{study.hero.credit && <figcaption><a href={study.hero.credit.href} target="_blank" rel="noreferrer">{study.hero.credit.label}</a></figcaption>}</figure> : <Shot img={study.hero} label="Hero image: drop your best mockup here" ratio="16 / 9" tone="purple" />}
       </header>
 
       <Sec id="overview" n="01" title="Overview" sub="The short version before the deep dive.">

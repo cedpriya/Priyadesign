@@ -235,9 +235,10 @@ export const caseStudies = [
     summary:
       'An iPad and mobile app that guides fit testers through respirator fit tests, so workers entering contaminated zones can trust that their mask is sealed and protecting them.',
     links: [
-      { label: 'Respirator Try On prototype', href: 'https://www.figma.com/proto/HD0uSrUiAAiPme4Y4eZq2T/Try_On?type=design&node-id=1-6&t=6ts2LYF1mojCe94r-1&scaling=scale-down&page-id=0%3A1&mode=design' },
+      { label: 'Try the prototype', href: '/try-on/' },
+      { label: 'See it on Google Play', href: 'https://play.google.com/store/apps/details?id=com.x3m.cswira&hl=en_IN' },
     ],
-    hero: { src: '/case-studies/wear-it-right/cover.jpg', w: 1920, h: 1080, alt: 'Collage of Wear it Right mobile screens: fit test exercises with timers, wearer lists, sensitivity tests and a results dashboard.' },
+    hero: { src: '/case-studies/wear-it-right/banner.jpg', w: 1440, h: 900, alt: 'Virtual try on in the 3M Wear it Right iPad app: a wearer shown in a 3M respirator, next to a list of suggested models.', video: '/case-studies/wear-it-right/try-on.mp4', videoLabel: 'Silent screen recording of the virtual try on: the iPad scans a face, suggests 3M respirators, shows the wearer in one, and compares three.', credit: { label: 'Portrait by drobotdean on Magnific', href: 'https://www.magnific.com/free-photo/close-up-portrait-young-bearded-man-white-shirt-jacket-posing-camera-with-broad-smile-isolated-gray_6514170.htm' } },
     problem:
       "Workers in hazardous environments rely on respirators to keep out contaminants that can kill or cause serious illness. Even a small gap between the face and the facepiece lets them in, and inhalation is one of the most common ways hazardous substances enter the body. That's why fit testing is mandatory under OSHA's respiratory protection standard, and why the instructions testers follow on site have to be easy to get right.",
     goal:
@@ -269,6 +270,7 @@ export const caseStudies = [
       { title: 'Test', body: 'Usability testing, including quantitative usability testing.' },
     ],
     processImages: [
+      { src: '/case-studies/wear-it-right/cover.jpg', w: 1920, h: 1080, alt: 'Collage of Wear it Right mobile screens: fit test exercises with timers, wearer lists, sensitivity tests and a results dashboard.', caption: 'The mobile app: guided exercises, wearers, sensitivity tests and results.' },
       { src: '/case-studies/wear-it-right/user-flow.jpg', w: 2800, h: 903, alt: 'User flow: a new user creates an organisation, then facilities and wearers, then starts a fit test session that leads to reports, a dashboard and test history.', caption: 'User flow: create an organisation once, add facilities and wearers, then run fit test sessions.' },
       { src: '/case-studies/wear-it-right/wireframes.jpg', w: 2400, h: 1040, alt: 'iPad wireframes for initiating a fit test, adding a new organisation in three steps, and test history.', caption: 'Wireframes: initiate a fit test, add an organisation, test history.' },
     ],

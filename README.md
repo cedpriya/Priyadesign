@@ -32,3 +32,10 @@ A working version of the Gantt view from the Trackmax case study: plain HTML, CS
 ## Workflow Builder prototype (`/workflow/`)
 
 Build an approval workflow, change a possession, and answer the notifications it raises. Plain HTML, CSS and JavaScript in `public/workflow`, copied into the build as is. `engine.js` runs the workflows and `data.js` holds the sample data, all invented. Emails are shown, never sent. Changes are kept in the browser's localStorage.
+
+## Virtual try-on prototype (`/try-on/`)
+
+The try-on flow of 3M Wear it Right, from its Figma file: scan a face, get respirators suggested, see one on the wearer and compare. Plain HTML, CSS and JavaScript in `public/try-on`, copied into the build as is. The scan is simulated, no camera is used, and the ratings and fit factors are sample values from the design.
+
+- `data.js` respirators, `draw.js` where the face sits in the portrait, `img/` pictures. To change the portrait, replace `wearer.jpg` and the two `n95-*.webp` overlays.
+- The portrait is by drobotdean on Magnific. Its free licence needs the credit shown on the prototype and the case study.
