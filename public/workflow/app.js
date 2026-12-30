@@ -1,14 +1,16 @@
 import { KINDS, TYPES, OPS, AUD, CENTRES, STATUS, IMPACT, GROUPS, FIELDS, blankStep, example, seed } from './data.js'
 import * as E from './engine.js'
+import { ICONS, LOGO } from './icons.js'
 
 const $ = s => document.querySelector(s), root = document.documentElement
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]))
+// drawn here, for the few controls the Figma file has no icon for
 const I = {
-  list: 'M4 5h16v14H4zM4 10h16M4 15h16M10 5v14', tasks: 'M4 7l2 2 3-4M4 16l2 2 3-4M13 7h7M13 16h7', flow: 'M9 4h6v5H9zM3 15h6v5H3zM15 15h6v5h-6zM12 9v3M6 15v-3h12v3', bell: 'M6 16V11a6 6 0 1112 0v5l2 2H4zM10 21h4', sun: 'M12 8a4 4 0 100 8 4 4 0 000-8M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.500 1.500M17.500 17.500L19 19M5 19l1.500-1.500M17.500 6.500L19 5', moon: 'M20 14A8 8 0 1110 4a6.500 6.500 0 0010 10z', help: 'M12 3a9 9 0 100 18 9 9 0 000-18M9.500 9.500a2.500 2.500 0 113.500 2.300c-.7.300-1 .8-1 1.700M12 16.800v.1',
-  gantt: 'M4 4v16M8 6h6M11 11h7M8 16h5M20 4v16', schem: 'M3 9h18M3 15h18M7 15l4-6M14 15l4-6', grid: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z', gear: 'M12 9a3 3 0 100 6 3 3 0 000-6M10.500 3h3l.5 2.600 2.200 1.200 2.500-.900 1.500 2.600-2 1.700v2.600l2 1.700-1.500 2.600-2.500-.900-2.200 1.200-.5 2.600h-3l-.5-2.600-2.200-1.200-2.500.900-1.500-2.600 2-1.700v-2.600l-2-1.700 1.500-2.600 2.500.900 2.200-1.200z', shield: 'M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6zM12 9a1.800 1.800 0 100 3.600A1.800 1.800 0 0012 9M9 16c.6-1.500 1.700-2 3-2s2.400.5 3 2', file: 'M6 3h8l5 5v13H6zM12 18v-6M9.500 14l2.500-2.500 2.500 2.500', edit: 'M20 13v7H4V4h8M10 14l1-3.500L18.500 3 21 5.500 13.500 13z', cam: 'M4 8h3l1.500-2H13M20 12v7H4V8M12 10.500a3 3 0 100 6 3 3 0 000-6M18 3v6M15 6h6', bag: 'M4 8h16v11H4zM9 8V5h6v3M4 13h16', down: 'M12 4v11M7 11l5 5 5-5M5 20h14', prev: 'M14 6l-6 6 6 6', next: 'M10 6l6 6-6 6', up: 'M6 15l6-6 6 6',
-  x: 'M6 6l12 12M18 6L6 18', plus: 'M12 5v14M5 12h14', minus: 'M5 12h14', back: 'M11 6l-6 6 6 6M5 12h14', bin: 'M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13', play: 'M8 5l11 7-11 7z', Information: 'M12 3a9 9 0 100 18 9 9 0 000-18M12 11v6M12 7.500v.1', Warning: 'M12 4l9 16H3zM12 10v5M12 17.500v.1', Actions: 'M13 3L5 14h6l-1 7 8-11h-6z', Approval: 'M5 12l5 5 9-10',
+  list: 'M4 5h16v14H4zM4 10h16M4 15h16M10 5v14', flow: 'M9 4h6v5H9zM3 15h6v5H3zM15 15h6v5h-6zM12 9v3M6 15v-3h12v3', sun: 'M12 8a4 4 0 100 8 4 4 0 000-8M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.500 1.500M17.500 17.500L19 19M5 19l1.500-1.500M17.500 6.500L19 5', moon: 'M20 14A8 8 0 1110 4a6.500 6.500 0 0010 10z', 
+  edit: 'M20 13v7H4V4h8M10 14l1-3.500L18.500 3 21 5.500 13.500 13z', down: 'M12 4v11M7 11l5 5 5-5M5 20h14', up: 'M6 15l6-6 6 6',
+  minus: 'M5 12h14', play: 'M8 5l11 7-11 7z', Information: 'M12 3a9 9 0 100 18 9 9 0 000-18M12 11v6M12 7.500v.1', Warning: 'M12 4l9 16H3zM12 10v5M12 17.500v.1', Actions: 'M13 3L5 14h6l-1 7 8-11h-6z', Approval: 'M5 12l5 5 9-10',
 }
-const ic = n => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${I[n]}"/></svg>`
+const ic = n => ICONS[n] ? `<svg class="i fig" viewBox="${ICONS[n][0]}" aria-hidden="true"><path d="${ICONS[n][1]}"/></svg>` : `<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${I[n]}"/></svg>`
 const ib = (a, i, l, x = '') => `<button class="ib" data-act="${a}" aria-label="${l}" title="${l}" ${x}>${ic(i)}</button>`
 const two = n => String(n).padStart(2, '0'), hm = m => `${two((m / 60 | 0) % 24)}:${two(m % 60)}`
 const day = t => { const d = new Date(t); return `${two(d.getDate())}/${two(d.getMonth() + 1)}/${two(d.getFullYear() % 100)}` }, stamp = t => { const d = new Date(t); return `${day(t)} ${two(d.getHours())}:${two(d.getMinutes())}` }
@@ -57,7 +59,7 @@ const DAY = 864e5, week0 = () => { const d = new Date(Date.now() + wk * 7 * DAY)
 const weekNo = d => { const t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())); t.setUTCDate(t.getUTCDate() + 4 - (t.getUTCDay() || 7)); return Math.ceil(((t - Date.UTC(t.getUTCFullYear(), 0, 1)) / DAY + 1) / 7) }
 function drawTop() {
   const n = D.N.filter(n => !n.read).length, w = D.Q.filter(q => q.cur && q.landing).length, [a, b] = week0(), dot = (h, n) => h.replace('</button>', n ? `<span class="count">${n}</span></button>` : '</button>')
-  $('#top').innerHTML = `<div class="brand" role="img" aria-label="Tmax"><b>T</b>max</div><button class="scen" data-act="na:Scenarios">${ic('bag')}<span>All Scenarios</span></button>
+  $('#top').innerHTML = `<div class="brand" role="img" aria-label="Tmax">${LOGO}</div><button class="scen" data-act="na:Scenarios">${ic('bag')}<span>All Scenarios</span></button>
     <div class="period">${ib('wk:-1', 'prev', 'Previous week')}<span class="wn">w${weekNo(a)}</span><span class="dt">${day(a).replace(/\//g, '<i>/</i>')}</span><em>to</em><span class="dt">${day(b).replace(/\//g, '<i>/</i>')}</span>${ib('wk:1', 'next', 'Next week')}</div><div class="sp"></div>
     <button class="add" data-act="addp">${ic('plus')}<span>ADD</span></button>${ib('na:Snapshots', 'cam', 'Snapshots').replace('class="ib"', 'class="ib wide"')}${dot(ib('bell', 'bell', n ? `Notifications, ${n} unread` : 'Notifications', `aria-pressed="${side?.k === 'bell'}"`), n)}${ib('guide', 'help', 'Help: what to try', `aria-pressed="${side?.k === 'guide'}"`)}
     <button class="me" data-act="me" aria-label="Your menu" aria-expanded="${me}">BK</button>${me ? `<div class="pm"><button data-act="theme">${ui.theme === 'dark' ? 'Use light theme' : 'Use dark theme'}</button><button data-act="reset">Start again with sample data</button></div>` : ''}`
