@@ -24,3 +24,11 @@ A mood-matching app: pick a feeling, and the scene, jokes, plans, events, evenin
 - `app.js` screens and actions, `data.js` moods, matching, plans, jokes, films and evenings, `faces.js` characters, mood scenes, covers and icons, `map.js` the drawn map and events, `camera.js` aura reading, filters and share cards, `sw.js` offline.
 - Add `?demo` to skip the first visit, `?now=18:10` to pretend it is another time, `?sample` to use the drawn portrait instead of the camera, `?still` to stop friends changing mood.
 - When you change the files, bump `CACHE` in `sw.js`.
+
+## Trackmax prototype (`/trackmax/`)
+
+A working version of the Gantt view from the Trackmax case study: plain HTML, CSS and JavaScript in `public/trackmax`, copied into the build as is. All lines, places, machines and jobs are invented in `data.js`. Changes are kept in the browser's localStorage.
+
+## Workflow Builder prototype (`/workflow/`)
+
+Build an approval workflow, change a possession, and answer the notifications it raises. Plain HTML, CSS and JavaScript in `public/workflow`, copied into the build as is. `engine.js` runs the workflows and `data.js` holds the sample data, all invented. Emails are shown, never sent. Changes are kept in the browser's localStorage.

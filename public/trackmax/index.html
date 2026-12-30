@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<base href="/trackmax/" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Trackmax, rail possession planner (prototype)</title>
+<meta name="description" content="A working prototype of the Trackmax Gantt view: plan track possessions and the work inside them on one timeline. All data is invented." />
+<link rel="icon" href="icon.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<header id="top"></header>
+<nav id="rail" aria-label="Layout"></nav>
+<main id="main">
+  <h1 class="sr">Trackmax possession planner</h1>
+  <div id="work">
+    <section id="gantt" aria-label="Timeline">
+      <div class="tabs" id="gtabs"></div>
+      <div class="bar-row" id="tools"></div>
+      <div id="canvas" tabindex="0" aria-label="Gantt canvas. Scroll to move through time."></div>
+      <div id="zoom"></div>
+    </section>
+    <div id="split" role="separator" aria-orientation="horizontal" aria-label="Resize timeline and table" tabindex="0"></div>
+    <section id="table" aria-label="Possessions">
+      <div class="tabs" id="ttabs"></div>
+      <div id="grid"></div>
+    </section>
+  </div>
+  <aside id="side" aria-label="Details" hidden></aside>
+</main>
+<div id="menu" hidden></div>
+<div id="tip" hidden></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<noscript>This prototype needs JavaScript.</noscript>
+<script type="module" src="app.js"></script>
+</body>
+</html>

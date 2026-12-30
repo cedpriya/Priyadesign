@@ -57,8 +57,9 @@ export function Home({ navigate }) {
 
 /* ---------- WORKS ---------- */
 // Plays silently while on screen, unless the visitor paused it or prefers reduced motion.
-function ProjectVideo({ p }) {
+function ProjectVideo({ p, card }) {
   const ref = useRef(null)
+  const [paused, setPaused] = useState(true)
   useEffect(() => {
     const v = ref.current
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
@@ -71,9 +72,21 @@ function ProjectVideo({ p }) {
     io.observe(v)
     return () => io.disconnect()
   }, [])
+  const video = (
+    <video ref={ref} className={card ? 'cl-media' : undefined} src={p.video} poster={p.img} aria-label={p.videoLabel} width="1440" height="900"
+      controls={!card} muted loop playsInline preload="none" onPlay={() => setPaused(false)} onPause={() => setPaused(true)}
+      onKeyDown={(e) => { if (e.key.startsWith('Arrow')) e.stopPropagation() }} />
+  )
+  if (!card) return video
+  // The whole card is a link, so it gets one small button instead of the full video controls.
   return (
-    <video ref={ref} src={p.video} poster={p.img} aria-label={p.videoLabel} width="1440" height="900"
-      controls muted loop playsInline preload="none" onKeyDown={(e) => { if (e.key.startsWith('Arrow')) e.stopPropagation() }} />
+    <div className="cl-video">
+      {video}
+      <button type="button" className="cl-play" aria-label={paused ? 'Play video' : 'Pause video'}
+        onClick={(e) => { e.stopPropagation(); const v = ref.current; if (v.paused) v.play().catch(() => {}); else v.pause() }}>
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d={paused ? 'M8 5v14l11-7z' : 'M7 5h4v14H7zM13 5h4v14h-4z'} /></svg>
+      </button>
+    </div>
   )
 }
 
@@ -161,7 +174,7 @@ export function CaseList({ navigate }) {
                   <h2><Link className="cl-link" to={`/case-studies/${c.slug}`} navigate={navigate} tabIndex={-1}>{c.title}</Link></h2>
                   <p>{c.summary}</p>
                 </div>
-                {c.hero ? <img className="cl-media" src={c.hero.src} alt={c.hero.alt} loading="lazy" decoding="async" /> : <div className="cl-media cl-blank" />}
+                {c.hero?.video ? <ProjectVideo p={{ ...c.hero, img: c.hero.src }} card /> : c.hero ? <img className="cl-media" src={c.hero.src} alt={c.hero.alt} loading="lazy" decoding="async" /> : <div className="cl-media cl-blank" />}
               </div>
               <Link className="ab-btn cl-open" to={`/case-studies/${c.slug}`} navigate={navigate}>Open case study</Link>
             </article>
@@ -338,7 +351,7 @@ export function CaseStudy({ study, navigate, nextStudy }) {
             {study.links.map((l, i) => <a key={l.href} className={`pill c${i % 3}`} href={l.href} target="_blank" rel="noopener noreferrer">{l.label} <Arrow>↗</Arrow></a>)}
           </div>
         )}
-        <Shot img={study.hero} label="Hero image: drop your best mockup here" ratio="16 / 9" tone="purple" />
+        {study.hero?.video ? <figure className="shot"><ProjectVideo key={study.slug} p={{ ...study.hero, img: study.hero.src }} /></figure> : <Shot img={study.hero} label="Hero image: drop your best mockup here" ratio="16 / 9" tone="purple" />}
       </header>
 
       <Sec id="overview" n="01" title="Overview" sub="The short version before the deep dive.">
