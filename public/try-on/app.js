@@ -5,6 +5,9 @@ const $ = s => document.querySelector(s), calm = matchMedia('(prefers-reduced-mo
 const S = { view: 'start', auto: true, dev: false, ready: false, count: 0, picked: [], look: null }
 let run = 0, pose = { x: 0, turn: 0, calm: 0, dim: 0 }
 
+// fetched up front, so the respirator is on the face as soon as the suggestions open
+const early = ['wearer.jpg', 'n95-s.webp', 'n95-m.webp', 'n95.jpg', 'sample.jpg'].map(f => { const i = new Image(); i.src = `img/${f}`; return i })
+
 const svg = (d, v = 24) => `<svg viewBox="0 0 ${v} ${v}" aria-hidden="true"><path d="${d}"/></svg>`
 const X = svg('M5 5l14 14M19 5L5 19'), TICK = svg('M5 12.500l5 5 9-10'), THUMB = svg('M7 11v9H3v-9zM7 11l4-8c2 0 3 1 3 3l-.5 3H19c1.500 0 2 1 1.800 2.200l-1.200 7c-.2 1-1 1.800-2 1.800H7')
 const RAIL = [['na:Menu', 'M4 7h16M4 12h16M4 17h16', 'Menu'], ['na:Tester profile', '', 'Tester profile'], ['home', 'M3 11l9-8 9 8M6 9v11h4v-6h4v6h4V9', 'Home'], ['na:Fit test sessions', 'M6 5h12v16H6zM9 3h6v4H9zM9 11h6M9 14h6M9 17h4', 'Fit test sessions'], ['find', 'M9 3h6v5H9zM3 16h5v5H3zM9.500 16h5v5h-5zM16 16h5v5h-5zM12 8v8M5.500 16v-4h13v4', 'Find Your Respirator'], ['na:Reports', 'M7 3h13v15H7zM4 7v14h13M10 7h7M10 10h7M10 13h4', 'Reports'], ['na:Help', 'M12 3a9 9 0 100 18 9 9 0 000-18M9.500 9.500a2.500 2.500 0 113.500 2.300c-.7.300-1 .8-1 1.700M12 16.800v.1', 'Help']]
