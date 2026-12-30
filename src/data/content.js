@@ -91,6 +91,16 @@ export const testimonials = [
 // A card with a `video` is full width, plays the recording and links to the live prototype.
 export const projects = [
   {
+    id: 'vibe',
+    title: 'VIBE',
+    tags: ['Mobile app', 'Social planning', 'Working prototype'],
+    body: 'A vibe-matching app that changes with how you feel. Pick a mood and its world appears, with a joke to go with it. Then join an event, host an evening, watch a movie or plan with friends who match, all on a map of who and what is nearby.',
+    img: '/media/works/vibe.jpg',
+    video: '/media/works/vibe.mp4',
+    videoLabel: 'Silent screen recording of VIBE in its green and white theme: the scene changes as moods are picked, a joke is told, an evening is hosted and a friend nudged to join, events open on a map, a film is chosen, the friend wheel spins and photo filters change.',
+    href: '/vibe/',
+  },
+  {
     id: 'diary',
     title: '2027 Digital Diary',
     tags: ['Mobile app', 'Journaling', 'Working prototype'],

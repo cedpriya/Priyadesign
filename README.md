@@ -16,3 +16,11 @@ A scrapbook diary that installs on a phone: plain HTML, CSS and JavaScript in `p
 - `app.js` pages and page turning, `store.js` saving and backups, `picture.js` vision board and share pictures, `art.js` stickers and month themes, `sw.js` offline.
 - Entries live in the browser's IndexedDB on that one device, tied to the web address. Moving the app to another address starts an empty diary, so save a backup first.
 - When you change the files, bump `CACHE` in `sw.js`.
+
+## VIBE prototype (`/vibe/`)
+
+A mood-matching app: pick a feeling, and the scene, jokes, plans, events, evenings to host and films follow it. Plain HTML, CSS and JavaScript in `public/vibe`, copied into the build as is. Friends, events, places and replies are sample data in `data.js` and `map.js`.
+
+- `app.js` screens and actions, `data.js` moods, matching, plans, jokes, films and evenings, `faces.js` characters, mood scenes, covers and icons, `map.js` the drawn map and events, `camera.js` aura reading, filters and share cards, `sw.js` offline.
+- Add `?demo` to skip the first visit, `?now=18:10` to pretend it is another time, `?sample` to use the drawn portrait instead of the camera, `?still` to stop friends changing mood.
+- When you change the files, bump `CACHE` in `sw.js`.

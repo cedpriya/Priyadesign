@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <base href="/vibe/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>VIBE, good company for every mood</title>
+    <meta name="description" content="A concept app. Say how you feel, see which friends feel the same, and leave with a plan." />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="VIBE" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" type="image/png" href="icons/icon-192.png" />
+    <link rel="apple-touch-icon" href="icons/icon-180.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" crossorigin href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Figtree:wght@400;600;800&display=swap" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <aside id="intro">
+      <p class="logo">VIBE</p>
+      <p>A concept app that changes with how you feel, and finds you good company. Friends, events and replies are samples.</p>
+    </aside>
+    <div id="phone">
+      <main id="view"></main>
+      <nav id="nav" aria-label="Main" hidden></nav>
+      <div id="shade" hidden></div>
+      <div id="sheet" role="dialog" aria-modal="true" tabindex="-1" hidden></div>
+      <div id="toast" role="status" aria-live="polite"></div>
+    </div>
+    <nav id="jump" aria-label="Jump to a part of the concept">
+      <p>Jump to</p>
+      <button data-to="welcome">First visit</button>
+      <button data-to="home">Moods and themes</button>
+      <button data-to="feelings">Feelings wheel</button>
+      <button data-to="plans">Plans</button>
+      <button data-to="events">Events</button>
+      <button data-to="host">Host an evening</button>
+      <button data-to="movie">Watch a movie</button>
+      <button data-to="map">Map</button>
+      <button data-to="play">Play</button>
+      <button data-to="friends">Friends and nudges</button>
+    </nav>
+    <noscript>VIBE needs JavaScript to run.</noscript>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
